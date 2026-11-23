@@ -93,14 +93,17 @@
 
         <ng-container *ngIf="isYouTubeVideo(news.VideoLink); else azureVideo">
 
+
           <iframe *ngIf="getYouTubeEmbedUrl(news.VideoLink) as videoUrl"
                   [src]="videoUrl"
                   title="Βίντεο είδησης"
-                  frameborder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  loading="lazy"
+                  referrerpolicy="strict-origin-when-cross-origin"
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen
                   class="article-video-player">
           </iframe>
+
 
         </ng-container>
 

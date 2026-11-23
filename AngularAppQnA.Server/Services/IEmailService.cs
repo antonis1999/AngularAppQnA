@@ -6,5 +6,11 @@
             string recipientEmail,
             string recipientName,
             string resetLink);
+
+        Task SendEmployeeNotificationEmailAsync(
+            string recipientEmail,
+            string recipientName,
+            string subject,
+            string body);
     }
 }

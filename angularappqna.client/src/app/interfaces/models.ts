@@ -208,3 +208,30 @@ export interface CalendarEvent {
   endTime: string | null;
   createdAt: string;
 }
+
+export interface Section
+{
+  SectionId: number;
+  Title: string;
+}
+export interface SectionThematologia
+{
+  SectionId: number;
+  ThematologiaId: number;
+}
+export interface Employee
+{
+  EmployeeId: number;
+  Surname: string | null;
+  Name: string | null;
+  Email: string | null;
+  Descr: string | null;
+  StoreId: number | null;
+  Subpart: string | null;
+}
+export interface EmployeeGroup
+{
+  Subpart: string;
+  Descr: string;
+  EmployeesCount: number;
+}

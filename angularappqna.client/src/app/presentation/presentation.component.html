@@ -9,20 +9,29 @@
         Παρουσίαση Θεωρίας
       </h1>
       <p>
-        Επίλεξε τη θεματολογία που θέλεις να παρουσιάσεις.
+        Επίλεξε ενότητα ή μεμονωμένη θεματολογία.
       </p>
     </header>
     <div class="topic-selector">
+      <label for="sectionSelect">Ενότητα</label>
+      <div class="select-container">
+        <select id="sectionSelect" [disabled]="loadingPresentation" [(ngModel)]="selectedSectionId" (ngModelChange)="selectedThematologiaId = 0">
+          <option [ngValue]="null">Όλες οι ενότητες</option>
+          <option *ngFor="let section of sections" [ngValue]="section.SectionId">{{ section.Title }}</option>
+          <option [ngValue]="0">Χωρίς ενότητα</option>
+        </select>
+      </div>
+      <p *ngIf="presentationError">{{ presentationError }}</p>
       <label for="thematologiaSelect">
         Επιλογή θεματολογίας
       </label>
       <div class="select-container">
         <select id="thematologiaSelect"
-                [(ngModel)]="selectedThematologiaId">
+                [disabled]="loadingPresentation" [(ngModel)]="selectedThematologiaId">
           <option [ngValue]="0">
-            Επίλεξε θεματολογία
+            {{ selectedSectionId === null ? 'Επίλεξε θεματολογία' : 'Ολόκληρη ενότητα' }}
           </option>
-          <option *ngFor="let item of thematologies"
+          <option *ngFor="let item of sectionTopics"
                   [ngValue]="item.Id">
             {{ item.Title }}
           </option>
@@ -31,23 +40,9 @@
           ⌄
         </span>
       </div>
-      <div class="selected-topic"
-           *ngIf="selectedThematologiaId !== 0">
-        <span class="selected-topic-check">
-          ✓
-        </span>
-        <div>
-          <small>
-            Επιλεγμένη θεματολογία
-          </small>
-          <strong>
-            {{ selectedThematologiaTitle }}
-          </strong>
-        </div>
-      </div>
       <button type="button"
               class="start-button"
-              [disabled]="selectedThematologiaId === 0"
+              [disabled]="!canStart"
               (click)="startPresentation()">
         <span class="start-button-icon">
           ▶
@@ -181,7 +176,7 @@
         </div>
         <div class="theory-title">
           <span class="slide-label">
-            {{ selectedThematologiaTitle }}
+            {{ theories[currentSlideIndex - 1]?.TopicTitle }}
           </span>
           <h1>
             {{ theories[currentSlideIndex - 1]?.Header }}
@@ -220,7 +215,7 @@
         Η παρουσίαση ολοκληρώθηκε
       </h1>
       <p>
-        Ολοκληρώθηκε η παρουσίαση της θεματολογίας
+        Ολοκληρώθηκε η παρουσίαση:
         <strong>{{ selectedThematologiaTitle }}</strong>.
       </p>
       <div class="finish-actions">

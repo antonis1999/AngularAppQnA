@@ -1219,3 +1219,5 @@
 .topic-selector,.select-container,.selected-topic { border-radius:10px !important; }
 .start-button,.toolbar-button { border-radius:9px !important; font-size:13px; }
 .viewer-toolbar { background:#fff !important; border:1px solid #e1e9f2 !important; border-radius:11px !important; }
+
+.topic-selector .select-container { margin-bottom: 14px; }

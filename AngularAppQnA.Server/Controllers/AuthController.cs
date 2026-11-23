@@ -494,5 +494,21 @@ public class AuthController : ControllerBase
             });
         }
     }
+    [HttpGet("GetEmployees")]
+    [Authorize(Roles = "99")]
+    public async Task<IActionResult> GetEmployees()
+    {
+        var employees = await _context.msc_GetEmployees();
+
+        return Ok(employees);
+    }
+
+    [HttpGet("GetEmployeeGroups")]
+    [Authorize(Roles = "99")]
+    public async Task<IActionResult> GetEmployeeGroups()
+    {
+        var groups = await _context.msc_GetEmployeeGroups();
+
+        return Ok(groups);
+    }
 }
-////////

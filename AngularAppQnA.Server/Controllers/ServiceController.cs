@@ -28,15 +28,84 @@ namespace AngularAppQnA.Server.Controllers
         private readonly AppDbContext _context;
         private readonly AuditService _auditService;
         private readonly BlobStorageService _blobStorageService;
-
+        private readonly IEmailService _emailService;
         public ServiceController(
             AppDbContext context,
             AuditService auditService,
-            BlobStorageService blobStorageService)
+            BlobStorageService blobStorageService,
+            IEmailService emailService)
         {
             _context = context;
             _auditService = auditService;
             _blobStorageService = blobStorageService;
+            _emailService = emailService;
+        }
+
+        [HttpGet("GetSections")]
+        [Authorize]
+        public async Task<List<msc_Sections>> GetSections()
+        {
+            return await _context.msc_Sections.OrderBy(x => x.SectionId).ToListAsync();
+        }
+
+        [HttpGet("GetSectionThematologies")]
+        [Authorize]
+        public async Task<List<msc_SectionThematologia>> GetSectionThematologies()
+        {
+            return await _context.msc_SectionThematologia.ToListAsync();
+        }
+
+        [HttpPost("AddSection")]
+        [Authorize(Roles = "99")]
+        public async Task<BasicResponse> AddSection([FromBody] msc_Sections request)
+        {
+            if (string.IsNullOrWhiteSpace(request.Title) || request.Title.Trim().Length > 200)
+                return new BasicResponse { IsSuccess = false, Message = "Μη έγκυρος τίτλος." };
+            _context.msc_Sections.Add(new msc_Sections { Title = request.Title.Trim() });
+            await _context.SaveChangesAsync();
+            return new BasicResponse { IsSuccess = true };
+        }
+
+        [HttpPost("UpdateSection")]
+        [Authorize(Roles = "99")]
+        public async Task<BasicResponse> UpdateSection([FromBody] msc_Sections request)
+        {
+            var section = await _context.msc_Sections.FindAsync(request.SectionId);
+            if (section == null || string.IsNullOrWhiteSpace(request.Title) || request.Title.Trim().Length > 200)
+                return new BasicResponse { IsSuccess = false, Message = "Μη έγκυρη ενότητα ή τίτλος." };
+            section.Title = request.Title.Trim();
+            await _context.SaveChangesAsync();
+            return new BasicResponse { IsSuccess = true };
+        }
+
+        [HttpDelete("DeleteSection/{id}")]
+        [Authorize(Roles = "99")]
+        public async Task<BasicResponse> DeleteSection(int id)
+        {
+            var section = await _context.msc_Sections.FindAsync(id);
+            if (section == null) return new BasicResponse { IsSuccess = false, Message = "Η ενότητα δεν βρέθηκε." };
+            _context.msc_Sections.Remove(section);
+            await _context.SaveChangesAsync();
+            return new BasicResponse { IsSuccess = true };
+        }
+
+        [HttpPost("UpdateThematologiaSection")]
+        [Authorize(Roles = "99")]
+        public async Task<BasicResponse> UpdateThematologiaSection([FromBody] SectionThematologiaRequest request)
+        {
+            if (!await _context.msc_Thematologia.AnyAsync(x => x.Id == request.ThematologiaId) ||
+                (request.SectionId.HasValue && !await _context.msc_Sections.AnyAsync(x => x.SectionId == request.SectionId.Value)))
+                return new BasicResponse { IsSuccess = false, Message = "Μη έγκυρη επιλογή." };
+            var row = await _context.msc_SectionThematologia.FindAsync(request.ThematologiaId);
+            if (!request.SectionId.HasValue)
+            {
+                if (row != null) _context.msc_SectionThematologia.Remove(row);
+            }
+            else if (row == null)
+                _context.msc_SectionThematologia.Add(new msc_SectionThematologia { ThematologiaId = request.ThematologiaId, SectionId = request.SectionId.Value });
+            else row.SectionId = request.SectionId.Value;
+            await _context.SaveChangesAsync();
+            return new BasicResponse { IsSuccess = true };
         }
 
         [HttpGet("GetThematologies")]
@@ -78,7 +147,12 @@ namespace AngularAppQnA.Server.Controllers
                 newRow.Username = "Admin";
                 newRow.CreateDate = DateTime.Now;
 
+                if (newContract.SectionId.HasValue && !await _context.msc_Sections.AnyAsync(x => x.SectionId == newContract.SectionId.Value))
+                    return new BasicResponse { IsSuccess = false, Message = "Η ενότητα δεν βρέθηκε." };
+
                 _context.msc_Thematologia.Add(newRow);
+                if (newContract.SectionId.HasValue)
+                    _context.msc_SectionThematologia.Add(new msc_SectionThematologia { SectionId = newContract.SectionId.Value, Thematologia = newRow });
                 await _context.SaveChangesAsync();
 
                 ret.IsSuccess = true;
@@ -217,7 +291,8 @@ namespace AngularAppQnA.Server.Controllers
             {
                 var theoria = await _context.msc_Thematologia_Theoria
                     .Where(x => x.Id == thematologiaId)
-                    .OrderBy(x => x.DetId)
+                    .OrderBy(x => x.SortOrder)
+                    .ThenBy(x => x.DetId)
                     .ToListAsync();
 
                 return theoria;
@@ -258,6 +333,9 @@ namespace AngularAppQnA.Server.Controllers
 
                 newRow.Id = newContract.Id;
                 newRow.DetId = newContract.DetId;
+                newRow.SortOrder = (await _context.msc_Thematologia_Theoria
+                    .Where(x => x.Id == newContract.Id)
+                    .MaxAsync(x => (int?)x.SortOrder) ?? 0) + 1;
                 newRow.Header = newContract.Header;
                 newRow.Details = newContract.Details;
                 newRow.Username = "Admin";
@@ -280,6 +358,58 @@ namespace AngularAppQnA.Server.Controllers
             {
                 ret.IsSuccess = false;
                 ret.Message += ex.Message;
+            }
+
+            return ret;
+        }
+
+        [HttpPost("UpdateTheoriaOrder")]
+        [Authorize(Roles = "99")]
+        public async Task<BasicResponse> UpdateTheoriaOrder(
+            [FromBody] UpdateTheoriaOrderRequest request)
+        {
+            BasicResponse ret = new BasicResponse();
+
+            try
+            {
+                if (request == null || request.ThematologiaId <= 0 ||
+                    request.DetIds == null || request.DetIds.Count == 0)
+                {
+                    ret.IsSuccess = false;
+                    ret.Message = "Μη έγκυρα δεδομένα σειράς θεωριών.";
+                    return ret;
+                }
+
+                var theories = await _context.msc_Thematologia_Theoria
+                    .Where(x => x.Id == request.ThematologiaId)
+                    .ToListAsync();
+
+                if (theories.Count != request.DetIds.Count ||
+                    request.DetIds.Distinct().Count() != request.DetIds.Count ||
+                    !theories.Select(x => x.DetId).ToHashSet()
+                        .SetEquals(request.DetIds))
+                {
+                    ret.IsSuccess = false;
+                    ret.Message = "Η λίστα θεωριών δεν είναι έγκυρη. Ανανεώστε τη σελίδα.";
+                    return ret;
+                }
+
+                var theoriesByDetId = theories.ToDictionary(x => x.DetId);
+
+                for (int i = 0; i < request.DetIds.Count; i++)
+                {
+                    theoriesByDetId[request.DetIds[i]].SortOrder = i + 1;
+                }
+
+                await _context.SaveChangesAsync();
+
+                ret.IsSuccess = true;
+                ret.Message = "Η σειρά των θεωριών ενημερώθηκε επιτυχώς.";
+            }
+            catch (Exception ex)
+            {
+                ret.IsSuccess = false;
+                ret.Message = ex.Message;
             }
 
             return ret;
@@ -1896,6 +2026,9 @@ namespace AngularAppQnA.Server.Controllers
                             {
                                 Id = thematologiaId,
                                 DetId = detIdNew,
+                                SortOrder = (theories.Count > 0
+                                    ? theories.Max(x => x.SortOrder)
+                                    : 0) + 1,
                                 CreateDate = DateTime.Now,
                                 Username = "admin",
                                 Header = row.Theory,
@@ -2656,6 +2789,106 @@ namespace AngularAppQnA.Server.Controllers
 
                 _context.TheoriaVideos.Add(video);
             }
+        }
+        [HttpPost("SendEmployeeNotification")]
+        [Authorize(Roles = "99")]
+        public async Task<IActionResult> SendEmployeeNotification(
+    [FromBody] SendEmployeeNotificationRequest request)
+        {
+            if (request == null ||
+                request.EmployeeIds == null ||
+                request.EmployeeIds.Count == 0 ||
+                string.IsNullOrWhiteSpace(request.Subject) ||
+                string.IsNullOrWhiteSpace(request.Message))
+            {
+                return BadRequest(new
+                {
+                    IsSuccess = false,
+                    Message = "Επίλεξε εργαζομένους και συμπλήρωσε θέμα και μήνυμα."
+                });
+            }
+
+            var employeeIds = request.EmployeeIds.Distinct().ToList();
+
+            if (employeeIds.Count > 100 ||
+                request.Subject.Length > 200 ||
+                request.Message.Length > 5000)
+            {
+                return BadRequest(new
+                {
+                    IsSuccess = false,
+                    Message = "Μη έγκυρος αριθμός παραληπτών ή μέγεθος μηνύματος."
+                });
+            }
+
+            var employees = await _context.Timetable_Users
+                .AsNoTracking()
+                .Where(x =>
+                    employeeIds.Contains(x.ID_EMP) &&
+                    x.IsEnabled == true)
+                .Select(x => new
+                {
+                    x.ID_EMP,
+                    x.NAME,
+                    x.SURNAME,
+                    x.email
+                })
+                .ToListAsync();
+
+            int sent = 0;
+            int failed = 0;
+            int skipped = 0;
+
+            var usedEmails = new HashSet<string>(
+                StringComparer.OrdinalIgnoreCase);
+
+            foreach (var employee in employees)
+            {
+                string email = employee.email?.Trim() ?? "";
+
+                if (!System.Net.Mail.MailAddress.TryCreate(
+                        email, out var address) ||
+                    address.Address != email ||
+                    !usedEmails.Add(email))
+                {
+                    skipped++;
+                    continue;
+                }
+
+                string fullName =
+                    $"{employee.NAME} {employee.SURNAME}".Trim();
+
+                try
+                {
+                    await _emailService.SendEmployeeNotificationEmailAsync(
+                        email,
+                        fullName,
+                        request.Subject.Trim(),
+                        request.Message.Trim());
+
+                    sent++;
+                }
+                catch (Exception ex)
+                {
+                    failed++;
+
+                    Console.WriteLine(
+                        $"Employee email failed for ID {employee.ID_EMP}: {ex.Message}");
+                }
+            }
+
+            skipped += employeeIds.Count - employees.Count;
+
+            return Ok(new
+            {
+                IsSuccess = failed == 0 && sent > 0,
+                Sent = sent,
+                Failed = failed,
+                Skipped = skipped,
+                Message = $"Στάλθηκαν {sent} email. " +
+                          $"Απέτυχαν {failed}. " +
+                          $"Παραλείφθηκαν {skipped}."
+            });
         }
     }
 }

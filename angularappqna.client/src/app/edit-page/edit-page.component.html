@@ -1,17 +1,17 @@
 <div class="page">
-  <aside class="edit-sidebar">
-    <div class="sidebar-brand"><strong>Διαχείριση περιεχομένου</strong></div>
+  <header class="edit-topbar">
+    <div class="topbar-brand"><strong>Διαχείριση περιεχομένου</strong></div>
     <nav class="modal-tabs" aria-label="Ενότητες διαχείρισης">
       <button type="button" [class.active]="adminEditTab === 'theory'" (click)="setAdminEditTab('theory')">Θεματολογίες & θεωρίες</button>
       <button type="button" [class.active]="adminEditTab === 'quiz'" (click)="setAdminEditTab('quiz')">Ερωτήσεις / Απαντήσεις</button>
     </nav>
-    <div class="sidebar-excel">
+    <div class="topbar-excel">
       <button type="button" class="excel-action-btn" (click)="downloadQuizExcelTemplate()">Λήψη Excel Template</button>
       <button type="button" class="excel-action-btn import-btn" (click)="openQuizExcelImport()">Εισαγωγή Excel</button>
       <input type="file" #quizExcelInput accept=".xlsx" hidden (change)="onQuizExcelSelected($event)" />
     </div>
-    <button type="button" class="sidebar-back" (click)="goBack()">← Επιστροφή στην αρχική</button>
-  </aside>
+    <button type="button" class="topbar-back" (click)="goBack()">← Επιστροφή στην αρχική</button>
+  </header>
   <div class="main-panel">
     <div class="modal-header"><div><small>ΔΙΑΧΕΙΡΙΣΗ</small><h2>{{ adminEditTab === 'theory' ? 'Θεματολογίες & θεωρίες' : 'Ερωτήσεις & απαντήσεις' }}</h2></div></div>
 
@@ -110,9 +110,24 @@
                  *ngIf="selectedTheories.length > 0">
 
               <div class="inner-theory-card"
-                   *ngFor="let theory of selectedTheories; let i = index">
+                   *ngFor="let theory of selectedTheories; let i = index; trackBy: trackTheory"
+                   [class.theory-dragging]="draggingTheoryDetId === theory.DetId"
+                   [class.theory-drop-target]="dragOverTheoryDetId === theory.DetId && draggingTheoryDetId !== theory.DetId"
+                   (dragover)="overTheoryDrag($event, theory)"
+                   (drop)="dropTheory($event, theory)">
 
-                <div class="topic-top">
+                <div class="topic-top theory-sort-header">
+
+                  <button type="button" class="theory-drag-handle"
+                            [disabled]="savingTheoryOrder || editingTheoryId !== null"
+                            draggable="true"
+                            title="Σύρε για αλλαγή σειράς (ή Alt + πάνω/κάτω)"
+                            aria-label="Αλλαγή σειράς θεωρίας"
+                            (click)="$event.stopPropagation()"
+                            (dragstart)="startTheoryDrag($event, theory)"
+                            (dragend)="endTheoryDrag()"
+                            (keydown.alt.arrowup)="$event.preventDefault(); moveTheory(i, i - 1)"
+                            (keydown.alt.arrowdown)="$event.preventDefault(); moveTheory(i, i + 1)">⠿</button>
 
                   <h4>
                     <span class="theory-number">
@@ -192,6 +207,8 @@
           <div class="quiz-theory-picker">
 
             <h3>{{ selectedThematologia?.Title }}</h3>
+            <p class="theory-sort-hint">Σύρε τη λαβή μιας θεωρίας για να αλλάξεις τη σειρά της.</p>
+            <div class="quiz-theory-grid">
 
             <div class="empty-theory"
                  *ngIf="selectedTheories.length === 0">
@@ -199,18 +216,30 @@
             </div>
 
             <div class="quiz-theory-item clickable-theory"
-                 *ngFor="let theory of selectedTheories; let i = index"
+                 *ngFor="let theory of selectedTheories; let i = index; trackBy: trackTheory"
+                   [class.theory-dragging]="draggingTheoryDetId === theory.DetId"
+                   [class.theory-drop-target]="dragOverTheoryDetId === theory.DetId && draggingTheoryDetId !== theory.DetId"
+                   (dragover)="overTheoryDrag($event, theory)"
+                   (drop)="dropTheory($event, theory)"
                  (click)="selectQuizTheory(theory)"
                  [class.active]="selectedQuizTheory === theory">
 
-              <span class="theory-number">
-                {{ i + 1 }}.
-              </span>
-
-              {{ theory.Header }}
+              <button type="button" class="theory-drag-handle"
+                            [disabled]="savingTheoryOrder || editingTheoryId !== null"
+                            draggable="true"
+                            title="Σύρε για αλλαγή σειράς (ή Alt + πάνω/κάτω)"
+                            aria-label="Αλλαγή σειράς θεωρίας"
+                            (click)="$event.stopPropagation()"
+                            (dragstart)="startTheoryDrag($event, theory)"
+                            (dragend)="endTheoryDrag()"
+                            (keydown.alt.arrowup)="$event.preventDefault(); moveTheory(i, i - 1)"
+                            (keydown.alt.arrowdown)="$event.preventDefault(); moveTheory(i, i + 1)">⠿</button>
+              <span class="theory-number">{{ i + 1 }}.</span>
+              <span class="quiz-theory-title">{{ theory.Header }}</span>
 
             </div>
 
+            </div>
           </div>
           <div class="quiz-settings-group">
             <!-- ΡΥΘΜΙΣΕΙΣ ΑΡΙΘΜΟΥ ΕΡΩΤΗΣΕΩΝ -->
@@ -306,7 +335,7 @@
 
           <div *ngIf="!selectedQuizTheory"
                class="empty-theory">
-            Επιλέξτε μία θεωρία από αριστερά.
+            Επιλέξτε μία θεωρία από την παραπάνω λίστα.
           </div>
 
           <div *ngIf="selectedQuizTheory"

@@ -1,16 +1,16 @@
-```
-<div class="page">
 
-  <div class="user-panel logo-wrapper quiz-logo">
-    <div class="brand" (click)="'/mainpage'">
+<div class="quiz-shell">
+
+  <div class="quiz-logo">
+    <div class="quiz-brand">
       <img src="/safety.png"
-           class="brand-icon"
+           class="quiz-brand-icon"
            alt="Safety">
 
       <div>
         <span>
           <img src="logo-mas.webp"
-               class="logo-mas" />
+               class="quiz-brand-image" />
         </span>
 
         <span>SAFETY CAMPAIGN</span>
@@ -52,6 +52,7 @@
 
         <div class="timer-bar">
           <div class="timer-fill"
+               [class.timer-warning]="timeLeft <= 5"
                [style.width.%]="(timeLeft / 15) * 100">
           </div>
         </div>
@@ -275,7 +276,7 @@
         <button type="button"
                 class="quiz-skip-btn"
                 (click)="skipQuestion()">
-          Skip
+          Παράλειψη
         </button>
 
         <button type="button"
@@ -465,4 +466,4 @@
 
 </div>
 
-```
+

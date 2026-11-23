@@ -4,6 +4,7 @@
     {
         public int Id { get; set; }
         public int DetId { get; set; }
+        public int SortOrder { get; set; }
         public string? Header { get; set; }
         public string? Details { get; set; }
         public string? Username { get; set; }

@@ -9,6 +9,8 @@ import {
   ViewChild
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { forkJoin } from 'rxjs';
+import { Section, SectionThematologia } from '../interfaces/models';
 
 @Component({
   selector: 'app-presentation',
@@ -26,6 +28,17 @@ export class PresentationComponent
   @ViewChild('presentationViewer')
   presentationViewer?: ElementRef<HTMLElement>;
 
+  sections: Section[] = [];
+  sectionLinks: SectionThematologia[] = [];
+  selectedSectionId: number | null = null;
+  loadingPresentation = false;
+  presentationError = '';
+  get sectionTopics(): any[] {
+    return this.thematologies.filter(t => this.selectedSectionId === null || (this.sectionLinks.find(x => x.ThematologiaId === t.Id)?.SectionId ?? 0) === this.selectedSectionId);
+  }
+  get canStart(): boolean {
+    return !this.loadingPresentation && (this.selectedThematologiaId !== 0 || (this.selectedSectionId !== null && this.sectionTopics.length > 0));
+  }
   thematologies: any[] = [];
   theories: any[] = [];
 
@@ -89,6 +102,10 @@ export class PresentationComponent
 
   ngOnInit(): void {
     this.loadThematologies();
+    forkJoin({ sections: this.http.get<Section[]>('/api/Service/GetSections'), links: this.http.get<SectionThematologia[]>('/api/Service/GetSectionThematologies') }).subscribe({
+      next: data => { this.sections = data.sections; this.sectionLinks = data.links; },
+      error: () => { this.presentationError = 'Αποτυχία φόρτωσης ενοτήτων.'; }
+    });
 
     document.addEventListener(
       'play',
@@ -176,7 +193,9 @@ export class PresentationComponent
       )
       .subscribe({
         next: result => {
-          this.thematologies = result ?? [];
+          const admin = JSON.parse(localStorage.getItem('currentUser') || 'null')?.RoleId === 99;
+          const today = new Date(); today.setHours(0, 0, 0, 0);
+          this.thematologies = (result ?? []).filter(t => admin || !t.ToDate || new Date(t.ToDate) >= today);
         },
         error: error => {
           console.error(
@@ -188,49 +207,23 @@ export class PresentationComponent
   }
 
   startPresentation(): void {
-    if (!this.selectedThematologiaId) {
-      console.warn(
-        'Δεν έχει επιλεγεί θεματολογία.'
-      );
-      return;
-    }
-
-    const selectedThematologia =
-      this.thematologies.find(
-        item =>
-          Number(item.Id) ===
-          Number(this.selectedThematologiaId)
-      );
-
-    this.selectedThematologiaTitle =
-      selectedThematologia?.Title ?? '';
-
-    this.loadTheories();
-  }
-
-  loadTheories(): void {
-    this.http
-      .get<any[]>(
-        `/api/Service/GetTheoriaByThematologia?thematologiaId=${this.selectedThematologiaId}`
-      )
-      .subscribe({
-        next: result => {
-          this.theories = result ?? [];
-          this.currentSlideIndex = 0;
-          this.isPresentationStarted = true;
-          this.selectedImageUrl = null;
-
-          setTimeout(() => {
-            this.startSlideTimer();
-          }, 0);
-        },
-        error: error => {
-          console.error(
-            'Αποτυχία φόρτωσης θεωριών:',
-            error
-          );
-        }
-      });
+    if (!this.canStart) return;
+    const topics = this.selectedThematologiaId ? this.sectionTopics.filter(t => t.Id === this.selectedThematologiaId) : this.sectionTopics;
+    if (!topics.length) return;
+    this.selectedThematologiaTitle = this.selectedThematologiaId ? topics[0].Title : (this.sections.find(s => s.SectionId === this.selectedSectionId)?.Title ?? 'Χωρίς ενότητα');
+    this.loadingPresentation = true;
+    this.presentationError = '';
+    forkJoin(topics.map(t => this.http.get<any[]>(`/api/Service/GetTheoriaByThematologia?thematologiaId=${t.Id}`))).subscribe({
+      next: results => {
+        this.loadingPresentation = false;
+        this.theories = results.flatMap((rows, i) => (rows ?? []).map(row => ({ ...row, TopicTitle: topics[i].Title })));
+        this.currentSlideIndex = 0;
+        this.isPresentationStarted = true;
+        this.selectedImageUrl = null;
+        setTimeout(() => this.startSlideTimer(), 0);
+      },
+      error: () => { this.loadingPresentation = false; this.presentationError = 'Αποτυχία φόρτωσης θεωριών.'; }
+    });
   }
 
   startSlideTimer(): void {

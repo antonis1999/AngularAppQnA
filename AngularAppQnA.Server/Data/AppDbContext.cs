@@ -37,8 +37,20 @@ namespace AngularAppQnA.Server.Data
 
         public DbSet<CalendarEvent> CalendarEvents { get; set; }
 
+        public DbSet<msc_Sections> msc_Sections { get; set; }
+        public DbSet<msc_SectionThematologia> msc_SectionThematologia { get; set; }
+        public DbSet<Timetable_Users> Timetable_Users { get; set; }
+
+        public DbSet<GetEmployeesResult> GetEmployeesResult { get; set; }
+
+        public DbSet<GetEmployeeGroupsResult> GetEmployeeGroupsResult { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<msc_Sections>().ToTable("msc_Sections").HasKey(x => x.SectionId);
+            modelBuilder.Entity<msc_SectionThematologia>().ToTable("msc_SectionThematologia").HasKey(x => x.ThematologiaId);
+
+            modelBuilder.Entity<msc_SectionThematologia>().HasOne(x => x.Thematologia).WithMany().HasForeignKey(x => x.ThematologiaId);
+
             modelBuilder.Entity<msc_Users>()
                 .ToTable("msc_Users")
                 .HasKey(x => x.Id);
@@ -50,6 +62,10 @@ namespace AngularAppQnA.Server.Data
             modelBuilder.Entity<msc_Stores>()
                 .ToTable("msc_stores")
                 .HasKey(x => x.Id);
+
+            modelBuilder.Entity<Timetable_Users>()
+                .ToTable("Timetable_Users", "dbo")
+                .HasKey(x => x.ID_EMP);
 
             modelBuilder.Entity<msc_Thematologia>().ToTable("msc_Thematologia").HasKey(x => x.Id);
 
@@ -123,6 +139,13 @@ namespace AngularAppQnA.Server.Data
                 entity.Property(e => e.CreatedAt)
                       .HasColumnType("datetime2");
             });
+            modelBuilder.Entity<GetEmployeesResult>()
+                .HasNoKey()
+                .ToView(null);
+            
+            modelBuilder.Entity<GetEmployeeGroupsResult>()
+                .HasNoKey()
+                .ToView(null);
         }
 
 
@@ -139,6 +162,19 @@ namespace AngularAppQnA.Server.Data
 
             return answer?.Result ?? false;
         }
+        public async Task<List<GetEmployeesResult>> msc_GetEmployees()
+        {
+            return await GetEmployeesResult
+                .FromSqlRaw("EXEC dbo.msc_GetEmployees")
+                .AsNoTracking()
+                .ToListAsync();
+        }
+        public async Task<List<GetEmployeeGroupsResult>> msc_GetEmployeeGroups()
+        {
+            return await GetEmployeeGroupsResult
+                .FromSqlRaw("EXEC dbo.msc_GetEmployeeGroups")
+                .AsNoTracking()
+                .ToListAsync();
+        }
     }
 }
-//

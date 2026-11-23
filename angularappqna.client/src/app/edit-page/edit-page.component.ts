@@ -159,16 +159,13 @@ class CustomVideoBlot extends BlockEmbed {
     return node.getAttribute('src');
   }
 }
-
-
 class ImageResizeManager {
 
   private overlay:
     HTMLDivElement | null = null;
 
   private activeImage:
-    HTMLImageElement | null = null;
-
+    HTMLImageElement | HTMLVideoElement | null = null;
 
   private readonly onDocumentMouseDown =
     (event: MouseEvent): void => {
@@ -177,25 +174,80 @@ class ImageResizeManager {
         return;
       }
 
-      const target =
-        event.target as Node;
+      const target = event.target as Node;
 
-      if (
-        this.overlay.contains(target)
-      ) {
+      if (this.overlay.contains(target)) {
         return;
       }
 
-      if (
-        this.activeImage?.contains(target)
-      ) {
+      if (this.activeImage?.contains(target)) {
         return;
       }
 
       this.remove();
     };
 
+  showVideo(editor: Quill, video: HTMLVideoElement): void {
 
+    this.remove();
+
+    this.activeImage = video;
+
+    const rect = video.getBoundingClientRect();
+
+    const overlay = document.createElement('div');
+
+    overlay.className = 'image-resize-overlay';
+
+    overlay.style.cssText =
+      `left:${rect.left + window.scrollX}px;` +
+      `top:${rect.top + window.scrollY}px;` +
+      `width:${rect.width}px;` +
+      `height:${rect.height}px;` +
+      'pointer-events:none;';
+
+    const deleteButton = document.createElement('button');
+
+    deleteButton.type = 'button';
+    deleteButton.className = 'image-delete-button';
+    deleteButton.innerHTML = '×';
+    deleteButton.title = 'Διαγραφή βίντεο';
+    deleteButton.style.pointerEvents = 'auto';
+
+    deleteButton.addEventListener('mousedown', event => {
+      event.preventDefault();
+      event.stopPropagation();
+    });
+
+    deleteButton.addEventListener('click', event => {
+
+      event.preventDefault();
+      event.stopPropagation();
+
+      const blot: any = Quill.find(video);
+
+      if (!blot) {
+        video.remove();
+        editor.update('user');
+        this.remove();
+        return;
+      }
+
+      const index = editor.getIndex(blot);
+
+      this.remove();
+
+      editor.deleteText(index, 1, 'user');
+
+      editor.update('user');
+    });
+
+    overlay.appendChild(deleteButton);
+
+    document.body.appendChild(overlay);
+
+    this.overlay = overlay;
+  }
   constructor() {
 
     document.addEventListener(
@@ -1268,6 +1320,83 @@ export class EditPageComponent
     QuizTheory[] = [];
 
 
+  draggingTheoryDetId: number | null = null;
+  dragOverTheoryDetId: number | null = null;
+  savingTheoryOrder = false;
+
+  startTheoryDrag(event: DragEvent, theory: QuizTheory): void {
+    if (this.savingTheoryOrder || this.editingTheoryId !== null || !event.dataTransfer) {
+      event.preventDefault();
+      return;
+    }
+
+    this.draggingTheoryDetId = theory.DetId;
+    event.dataTransfer.effectAllowed = 'move';
+    event.dataTransfer.setData('text/plain', String(theory.DetId));
+  }
+
+  overTheoryDrag(event: DragEvent, theory: QuizTheory): void {
+    if (this.draggingTheoryDetId === null || this.savingTheoryOrder) return;
+    event.preventDefault();
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+    this.dragOverTheoryDetId = theory.DetId;
+  }
+
+  endTheoryDrag(): void {
+    this.draggingTheoryDetId = null;
+    this.dragOverTheoryDetId = null;
+  }
+
+  dropTheory(event: DragEvent, theory: QuizTheory): void {
+    if (this.draggingTheoryDetId === null) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const from = this.selectedTheories.findIndex(x => x.DetId === this.draggingTheoryDetId);
+    const to = this.selectedTheories.findIndex(x => x.DetId === theory.DetId);
+    this.endTheoryDrag();
+    this.moveTheory(from, to);
+  }
+
+  moveTheory(from: number, to: number): void {
+    if (this.savingTheoryOrder || this.editingTheoryId !== null ||
+        from < 0 || to < 0 || from >= this.selectedTheories.length ||
+        to >= this.selectedTheories.length || from === to || !this.selectedThematologia) return;
+
+    const previous = this.selectedTheories;
+    const reordered = [...previous];
+    const [moved] = reordered.splice(from, 1);
+    reordered.splice(to, 0, moved);
+    const thematologiaId = this.selectedThematologia.Id;
+
+    this.selectedTheories = reordered;
+    this.savingTheoryOrder = true;
+
+    const restore = (message: string): void => {
+      if (this.selectedTheories === reordered) this.selectedTheories = previous;
+      this.savingTheoryOrder = false;
+      this.notificationService.error(message);
+    };
+
+    this.http.post<ApiResponse>('api/Service/UpdateTheoriaOrder', {
+      ThematologiaId: thematologiaId,
+      DetIds: reordered.map(x => x.DetId)
+    }).subscribe({
+      next: res => {
+        if (!res.IsSuccess) {
+          restore(res.Message || 'Η αποθήκευση της σειράς απέτυχε.');
+          return;
+        }
+        this.savingTheoryOrder = false;
+        this.notificationService.success('Η σειρά των θεωριών αποθηκεύτηκε.');
+      },
+      error: () => restore('Σφάλμα αποθήκευσης της σειράς των θεωριών.')
+    });
+  }
+
+  trackTheory(_: number, theory: QuizTheory): number {
+    return theory.DetId;
+  }
+
   newTheoryHeader = '';
 
   newTheoryDetails = '';
@@ -1295,7 +1424,7 @@ export class EditPageComponent
     ExistingQuizQuestion[] = [];
 
 
-  quizQuestionCount = 4;
+  quizQuestionCount = 0;
 
   totalQuizQuestions = 0;
 
@@ -1659,34 +1788,34 @@ export class EditPageComponent
   }
 
 
-  private setupImageResize(
-    editor: Quill
-  ): void {
+  private setupImageResize(editor: Quill): void {
 
-    editor.root.addEventListener(
-      'click',
-      event => {
+    editor.root.addEventListener('click', event => {
 
-        const target =
-          event.target as HTMLElement;
+      const target = event.target as HTMLElement;
 
+      if (target.tagName === 'IMG') {
 
-        if (
-          target.tagName === 'IMG'
-        ) {
+        this.imageResizeManager.show(
+          editor,
+          target as HTMLImageElement
+        );
 
-          this.imageResizeManager.show(
-            editor,
-            target as HTMLImageElement
-          );
-
-          return;
-        }
-
-
-        this.imageResizeManager.remove();
+        return;
       }
-    );
+
+      if (target.tagName === 'VIDEO') {
+
+        this.imageResizeManager.showVideo(
+          editor,
+          target as HTMLVideoElement
+        );
+
+        return;
+      }
+
+      this.imageResizeManager.remove();
+    });
   }
 
 
@@ -2125,8 +2254,8 @@ export class EditPageComponent
 
             this.quizQuestionCount =
               this.selectedThematologia
-                .QuizQuestionCount ??
-              4;
+                .QuizQuestionCount ||
+              this.totalQuizQuestions;
 
 
             this.quizDifficultyPercent =
@@ -2169,10 +2298,12 @@ export class EditPageComponent
 
         next: count => {
 
-          this.totalQuizQuestions =
-            count;
-        },
+          this.totalQuizQuestions = count;
 
+          if (!this.quizQuestionCount) {
+            this.quizQuestionCount = count;
+          }
+        },
 
         error: err => {
 

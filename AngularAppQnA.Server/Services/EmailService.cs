@@ -223,5 +223,159 @@ namespace AngularAppQnA.Server.Services
 
             await smtpClient.SendMailAsync(message);
         }
+        public async Task SendEmployeeNotificationEmailAsync(
+            string recipientEmail,
+            string recipientName,
+            string subject,
+            string body)
+        {
+            using var smtpClient = new SmtpClient(
+                _emailSettings.SmtpServer,
+                _emailSettings.Port);
+
+            smtpClient.EnableSsl = _emailSettings.EnableSsl;
+            smtpClient.DeliveryMethod = SmtpDeliveryMethod.Network;
+            smtpClient.UseDefaultCredentials = false;
+
+            smtpClient.Credentials = new NetworkCredential(
+                smtpUser,
+                smtpPassword);
+
+            using var message = new MailMessage();
+
+            message.From = new MailAddress(
+                _emailSettings.SenderEmail,
+                _emailSettings.SenderName,
+                Encoding.UTF8);
+
+            message.To.Add(recipientEmail);
+
+            message.Subject = subject.Trim();
+            message.SubjectEncoding = Encoding.UTF8;
+            message.BodyEncoding = Encoding.UTF8;
+            message.IsBodyHtml = true;
+
+            string displayName = WebUtility.HtmlEncode(
+                string.IsNullOrWhiteSpace(recipientName)
+                    ? "συνάδελφε"
+                    : recipientName);
+
+            string encodedSubject = WebUtility.HtmlEncode(subject);
+
+            string encodedBody = WebUtility.HtmlEncode(body)
+                .Replace("\r\n", "\n")
+                .Replace("\n", "<br>");
+
+            string htmlBody = $"""
+        <html lang="el">
+            <body style="
+                margin:0;
+                padding:0;
+                background-color:#f1f4f8;
+                font-family:Arial,Helvetica,sans-serif;
+            ">
+
+                <div style="
+                    max-width:600px;
+                    margin:40px auto;
+                    background:#ffffff;
+                    border-radius:18px;
+                    overflow:hidden;
+                    box-shadow:0 14px 40px rgba(15,23,42,0.14);
+                ">
+
+                    <div style="
+                        padding:28px;
+                        background:#172b4d;
+                        text-align:center;
+                    ">
+                        <div style="
+                            color:#f5c542;
+                            font-size:26px;
+                            font-weight:800;
+                        ">
+                            Μασούτης
+                        </div>
+
+                        <div style="
+                            margin-top:7px;
+                            color:#ffffff;
+                            font-size:12px;
+                            letter-spacing:2px;
+                        ">
+                            SAFETY CAMPAIGN
+                        </div>
+                    </div>
+
+                    <div style="padding:36px 32px;">
+
+                        <h2 style="
+                            margin:0 0 20px;
+                            color:#172033;
+                            font-size:25px;
+                        ">
+                            {encodedSubject}
+                        </h2>
+
+                        <p style="
+                            color:#4b5563;
+                            font-size:15px;
+                            line-height:1.7;
+                        ">
+                            Γεια σου {displayName},
+                        </p>
+
+                        <div style="
+                            color:#4b5563;
+                            font-size:15px;
+                            line-height:1.8;
+                            margin:24px 0;
+                        ">
+                            {encodedBody}
+                        </div>
+
+                        <p style="
+                            margin-top:32px;
+                            color:#6b7280;
+                            font-size:13px;
+                            line-height:1.6;
+                        ">
+                            Με εκτίμηση,<br>                        
+                        </p>
+
+                    </div>
+
+                    <div style="
+                        padding:20px;
+                        background:#f8fafc;
+                        color:#94a3b8;
+                        text-align:center;
+                        font-size:12px;
+                    ">
+                       Diamantis Masoutis S.A.
+                    </div>
+
+                </div>
+            </body>
+        </html>
+        """;
+
+            using var textView =
+                AlternateView.CreateAlternateViewFromString(
+                    $"Γεια σου {recipientName},\n\n{body}",
+                    Encoding.UTF8,
+                    "text/plain");
+
+            using var htmlView =
+                AlternateView.CreateAlternateViewFromString(
+                    htmlBody,
+                    Encoding.UTF8,
+                    "text/html");
+
+            message.AlternateViews.Add(textView);
+            message.AlternateViews.Add(htmlView);
+
+            await smtpClient.SendMailAsync(message);
+        }
     }
 }
