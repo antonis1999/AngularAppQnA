@@ -1686,8 +1686,8 @@ namespace AngularAppQnA.Server.Controllers
         [HttpPost("ImportQuizExcel/{thematologiaId}")]
         [Authorize(Roles = "99")]
         public async Task<BasicResponse> ImportQuizExcel(
-    int thematologiaId,
-    IFormFile file)
+            int thematologiaId,
+            IFormFile file)
         {
             BasicResponse ret = new BasicResponse();
             string log = "";

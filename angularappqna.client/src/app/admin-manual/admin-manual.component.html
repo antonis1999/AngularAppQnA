@@ -1,0 +1,56 @@
+<div class="manual-container">
+  <header class="manual-header">
+    <div>
+      <span class="manual-label">SAFETY CAMPAIGN 2026</span>
+      <h1>Εγχειρίδιο χρήσης διαχειριστή</h1>
+      <p>Αναλυτικός οδηγός της εκπαιδευτικής πλατφόρμας</p>
+    </div>
+    <button type="button" class="manual-export-btn" (click)="exportPdf()">
+      Εξαγωγή σε PDF
+    </button>
+  </header>
+  <div class="manual-layout">
+    <aside class="manual-navigation">
+      <h3>Περιεχόμενα</h3>
+      <button
+        *ngFor="let section of sections; let i = index"
+        type="button"
+        class="manual-nav-item"
+        (click)="scrollToSection(section.id)"
+      >
+        <span>{{ i + 1 | number: "2.0-0" }}</span>{{ section.title }}
+      </button>
+    </aside>
+    <div class="manual-content" #manualDocument>
+      <div class="manual-cover">
+        <h1>Εγχειρίδιο χρήσης διαχειριστή</h1>
+        <p>Οδηγός λειτουργιών της εκπαιδευτικής πλατφόρμας</p>
+      </div>
+      <div class="manual-print-toc">
+        <h2>Περιεχόμενα</h2>
+        <ol>
+          <li *ngFor="let section of sections">{{ section.title }}</li>
+        </ol>
+      </div>
+      <section
+        *ngFor="let section of sections; let i = index"
+        class="manual-section"
+        [id]="'manual-' + section.id"
+      >
+        <div class="manual-section-heading">
+          <span class="manual-section-number">{{
+            i + 1 | number: "2.0-0"
+          }}</span>
+          <h2>{{ section.title }}</h2>
+        </div>
+        <div
+          *ngFor="let topic of section.topics; let j = index"
+          class="manual-topic"
+        >
+          <h3>{{ i + 1 }}.{{ j + 1 }} {{ topic.title }}</h3>
+          <p>{{ topic.description }}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>

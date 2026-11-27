@@ -5,29 +5,43 @@
       <span>Πλατφόρμα εκπαίδευσης</span>
     </div>
     <div class="home-topbar-brand">
-      <img src="logo-mas.webp" alt="Μασούτης - Οικονομικά και Ελληνικά">
+      <img src="logo-mas.webp" alt="Μασούτης - Οικονομικά και Ελληνικά" />
       <span>SAFETY CAMPAIGN</span>
     </div>
   </header>
 
   <main class="home-content">
     <section class="intro-panel">
-      <div class="intro-label"><span class="label-dot"></span> SAFETY CAMPAIGN 2026</div>
+      <div class="intro-label">
+        <span class="label-dot"></span> SAFETY CAMPAIGN 2026
+      </div>
       <h1>Σύγχρονη πλατφόρμα <span>εκπαίδευσης και ενημέρωσης.</span></h1>
-      <p class="intro-description">Μάθε, παίξε, κέρδισε. Διαδραστική εκπαίδευση και μηνιαία αναγνώριση για όσους <strong>ξεχωρίζουν.</strong></p>
+      <p class="intro-description">
+        Μάθε, παίξε, κέρδισε. Διαδραστική εκπαίδευση και μηνιαία αναγνώριση για
+        όσους <strong>ξεχωρίζουν.</strong>
+      </p>
       <div class="intro-divider"></div>
       <div class="feature-list">
         <div class="feature-item">
           <span class="feature-icon">✓</span>
-          <div><strong>Διαδραστικά Quiz</strong><span>Εμπέδωση γνώσεων με πρακτικές ερωτήσεις.</span></div>
+          <div>
+            <strong>Διαδραστικά Quiz</strong
+            ><span>Εμπέδωση γνώσεων με πρακτικές ερωτήσεις.</span>
+          </div>
         </div>
         <div class="feature-item">
           <span class="feature-icon">▦</span>
-          <div><strong>Εκπαιδευτικές ενότητες</strong><span>Οργανωμένο περιεχόμενο για κάθε θεματική.</span></div>
+          <div>
+            <strong>Εκπαιδευτικές ενότητες</strong
+            ><span>Οργανωμένο περιεχόμενο για κάθε θεματική.</span>
+          </div>
         </div>
         <div class="feature-item">
           <span class="feature-icon">★</span>
-          <div><strong>Μηνιαία αναγνώριση</strong><span>Ανάδειξη της προσπάθειας και της συμμετοχής.</span></div>
+          <div>
+            <strong>Μηνιαία αναγνώριση</strong
+            ><span>Ανάδειξη της προσπάθειας και της συμμετοχής.</span>
+          </div>
         </div>
       </div>
       <div class="intro-footer">Η ασφάλειά μας, στο επίκεντρο.</div>
@@ -38,92 +52,305 @@
         <ng-container *ngIf="isLoggedIn; else loginForms">
           <div class="login-eyebrow">ΕΝΕΡΓΗ ΣΥΝΔΕΣΗ</div>
           <h2>Καλώς ήρθες ξανά</h2>
-          <p class="login-subtitle">Η σύνδεσή σου είναι ενεργή. Μπορείς να συνεχίσεις από εκεί που σταμάτησες.</p>
-          <button type="button" class="primary-btn" (click)="continueToApp()">Συνέχεια στην εφαρμογή <span>→</span></button>
+          <p class="login-subtitle">
+            Η σύνδεσή σου είναι ενεργή. Μπορείς να συνεχίσεις από εκεί που
+            σταμάτησες.
+          </p>
+          <button type="button" class="primary-btn" (click)="continueToApp()">
+            Συνέχεια στην εφαρμογή <span>→</span>
+          </button>
         </ng-container>
 
         <ng-template #loginForms>
           <div class="login-flip" [class.flipped]="isAdminView">
             <div class="login-flip-inner">
-              <div class="login-face login-front" [attr.aria-hidden]="isAdminView">
+              <div
+                class="login-face login-front"
+                [attr.aria-hidden]="isAdminView"
+              >
                 <div class="login-eyebrow">ΠΡΟΣΒΑΣΗ ΕΡΓΑΖΟΜΕΝΩΝ</div>
                 <h2>Σύνδεση</h2>
-                <p class="login-subtitle">Συνδέσου για να συνεχίσεις την εκπαίδευσή σου.</p>
+                <p class="login-subtitle">
+                  Συνδέσου για να συνεχίσεις την εκπαίδευσή σου.
+                </p>
                 <form (ngSubmit)="login()">
                   <label for="loginEmail">Εταιρικό email</label>
-                  <input id="loginEmail" type="email" name="email" [(ngModel)]="email" placeholder="user@masoutis.gr" autocomplete="username">
+                  <input
+                    id="loginEmail"
+                    type="email"
+                    name="email"
+                    [(ngModel)]="email"
+                    placeholder="user@masoutis.gr"
+                    autocomplete="username"
+                  />
                   <label for="loginPin">PIN</label>
-                  <input id="loginPin" type="password" name="pin" [(ngModel)]="pin" placeholder="Πληκτρολόγησε το PIN σου" autocomplete="current-password">
-                  <div class="forgot-row"><button type="button" class="text-link" (click)="openForgotPinPopup()">Ξέχασα το PIN μου</button></div>
+                  <input
+                    id="loginPin"
+                    type="password"
+                    name="pin"
+                    [(ngModel)]="pin"
+                    placeholder="Πληκτρολόγησε το PIN σου"
+                    autocomplete="current-password"
+                  />
+                  <div class="forgot-row">
+                    <button
+                      type="button"
+                      class="text-link"
+                      (click)="openForgotPinPopup()"
+                    >
+                      Ξέχασα το PIN μου
+                    </button>
+                  </div>
                   <div class="first-login-section">
-                    <label class="first-login-heading">Συνδέεσαι πρώτη φορά;</label>
+                    <label class="first-login-heading"
+                      >Συνδέεσαι πρώτη φορά;</label
+                    >
                     <div class="radio-row">
-                      <label class="radio-option"><input type="radio" name="firstLogin" [value]="false" [(ngModel)]="isFirstLogin"> Όχι</label>
-                      <label class="radio-option"><input type="radio" name="firstLogin" [value]="true" [(ngModel)]="isFirstLogin"> Ναι</label>
+                      <label class="radio-option"
+                        ><input
+                          type="radio"
+                          name="firstLogin"
+                          [value]="false"
+                          [(ngModel)]="isFirstLogin"
+                        />
+                        Όχι</label
+                      >
+                      <label class="radio-option"
+                        ><input
+                          type="radio"
+                          name="firstLogin"
+                          [value]="true"
+                          [(ngModel)]="isFirstLogin"
+                        />
+                        Ναι</label
+                      >
                     </div>
                     <div class="first-login-panel" *ngIf="isFirstLogin">
                       <label for="nickname">Nickname</label>
-                      <input id="nickname" type="text" name="nickname" [(ngModel)]="nickname" placeholder="Το ψευδώνυμό σου">
+                      <input
+                        id="nickname"
+                        type="text"
+                        name="nickname"
+                        [(ngModel)]="nickname"
+                        placeholder="Το ψευδώνυμό σου"
+                      />
                       <label>Χώρος εργασίας</label>
                       <div class="work-grid">
-                        <button type="button" class="work-card" [class.active]="selectedStore === 'store'" (click)="selectedStore = 'store'"><img src="/stores.png" alt=""><span>Κατάστημα</span></button>
-                        <button type="button" class="work-card" [class.active]="selectedStore === 'office'" (click)="selectedStore = 'office'"><img src="/offices.png" alt=""><span>Κεντρικά Γραφεία</span></button>
-                        <button type="button" class="work-card" [class.active]="selectedStore === 'logistics'" (click)="selectedStore = 'logistics'"><img src="/logistics.png" alt=""><span>Logistics</span></button>
+                        <button
+                          type="button"
+                          class="work-card"
+                          [class.active]="selectedStore === 'store'"
+                          (click)="selectedStore = 'store'"
+                        >
+                          <img src="/stores.png" alt="" /><span>Κατάστημα</span>
+                        </button>
+                        <button
+                          type="button"
+                          class="work-card"
+                          [class.active]="selectedStore === 'office'"
+                          (click)="selectedStore = 'office'"
+                        >
+                          <img src="/offices.png" alt="" /><span
+                            >Κεντρικά Γραφεία</span
+                          >
+                        </button>
+                        <button
+                          type="button"
+                          class="work-card"
+                          [class.active]="selectedStore === 'logistics'"
+                          (click)="selectedStore = 'logistics'"
+                        >
+                          <img src="/logistics.png" alt="" /><span
+                            >Logistics</span
+                          >
+                        </button>
                       </div>
                     </div>
                   </div>
-                  <button type="submit" class="primary-btn">Είσοδος στην εκπαίδευση <span>→</span></button>
+                  <button type="submit" class="primary-btn">
+                    Είσοδος στην εκπαίδευση <span>→</span>
+                  </button>
                 </form>
-                <div class="login-footer"><button type="button" class="switch-btn" (click)="switchLoginView()">Είσοδος διαχειριστή <span>↗</span></button></div>
+                <div class="login-footer">
+                  <button
+                    type="button"
+                    class="switch-btn"
+                    (click)="switchLoginView()"
+                  >
+                    Είσοδος διαχειριστή <span>↗</span>
+                  </button>
+                </div>
               </div>
 
-              <div class="login-face login-back" [attr.aria-hidden]="!isAdminView">
+              <div
+                class="login-face login-back"
+                [attr.aria-hidden]="!isAdminView"
+              >
                 <div class="login-eyebrow">ΠΡΟΣΒΑΣΗ ΔΙΑΧΕΙΡΙΣΤΗ</div>
                 <h2>Είσοδος διαχειριστή</h2>
-                <p class="login-subtitle">Συνδέσου με τα στοιχεία του λογαριασμού διαχειριστή.</p>
+                <p class="login-subtitle">
+                  Συνδέσου με τα στοιχεία του λογαριασμού διαχειριστή.
+                </p>
                 <form (ngSubmit)="adminLogin()">
                   <label for="adminEmail">Email διαχειριστή</label>
-                  <input id="adminEmail" type="email" name="adminEmail" [(ngModel)]="adminEmail" placeholder="admin@masoutis.gr" autocomplete="username" [disabled]="!isAdminView">
+                  <input
+                    id="adminEmail"
+                    type="email"
+                    name="adminEmail"
+                    [(ngModel)]="adminEmail"
+                    placeholder="admin@masoutis.gr"
+                    autocomplete="username"
+                    [disabled]="!isAdminView"
+                  />
                   <label for="adminPin">PIN διαχειριστή</label>
-                  <input id="adminPin" type="password" name="adminPin" [(ngModel)]="adminPin" placeholder="Πληκτρολόγησε το PIN σου" autocomplete="current-password" [disabled]="!isAdminView">
-                  <button type="submit" class="primary-btn">Σύνδεση διαχειριστή <span>→</span></button>
+                  <input
+                    id="adminPin"
+                    type="password"
+                    name="adminPin"
+                    [(ngModel)]="adminPin"
+                    placeholder="Πληκτρολόγησε το PIN σου"
+                    autocomplete="current-password"
+                    [disabled]="!isAdminView"
+                  />
+                  <button type="submit" class="primary-btn">
+                    Σύνδεση διαχειριστή <span>→</span>
+                  </button>
                 </form>
-                <div class="login-footer"><button type="button" class="switch-btn" (click)="switchLoginView()"><span>←</span> Επιστροφή στην είσοδο εργαζομένων</button></div>
+                <div class="login-footer">
+                  <button
+                    type="button"
+                    class="switch-btn"
+                    (click)="switchLoginView()"
+                  >
+                    <span>←</span> Επιστροφή στην είσοδο εργαζομένων
+                  </button>
+                </div>
               </div>
             </div>
           </div>
         </ng-template>
-        <div class="faq-row"><button type="button" class="faq-link" (click)="showHelpPopup = true">Συχνές ερωτήσεις και βοήθεια σύνδεσης <span>↗</span></button></div>
+        <div class="faq-row">
+          <button type="button" class="faq-link" (click)="showHelpPopup = true">
+            Συχνές ερωτήσεις και βοήθεια σύνδεσης <span>↗</span>
+          </button>
+        </div>
       </div>
     </section>
   </main>
 
-  <div class="modal-backdrop" *ngIf="showHelpPopup" (click)="showHelpPopup = false">
-    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="helpTitle" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-close" aria-label="Κλείσιμο" (click)="showHelpPopup = false">×</button>
+  <div
+    class="modal-backdrop"
+    *ngIf="showHelpPopup"
+    (click)="showHelpPopup = false"
+  >
+    <section
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="helpTitle"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="Κλείσιμο"
+        (click)="showHelpPopup = false"
+      >
+        ×
+      </button>
       <h3 id="helpTitle">Συχνές ερωτήσεις</h3>
-      <p class="modal-subtitle">Χρήσιμες πληροφορίες για τη σύνδεση στην πλατφόρμα.</p>
+      <p class="modal-subtitle">
+        Χρήσιμες πληροφορίες για τη σύνδεση στην πλατφόρμα.
+      </p>
       <div class="help-list">
-        <div class="help-item"><strong>Ποιο email χρησιμοποιώ;</strong><span>Το εταιρικό email με το οποίο έχεις καταχωριστεί στην πλατφόρμα.</span></div>
-        <div class="help-item"><strong>Πώς συνδέομαι με PIN;</strong><span>Συμπλήρωσε το PIN του λογαριασμού σου. Αν το έχεις ξεχάσει, χρησιμοποίησε την επαναφορά PIN.</span></div>
-        <div class="help-item"><strong>Τι κάνω στην πρώτη σύνδεση;</strong><span>Επίλεξε «Ναι» και συμπλήρωσε nickname και χώρο εργασίας.</span></div>
+        <div class="help-item">
+          <strong>Ποιο email χρησιμοποιώ;</strong
+          ><span
+            >Το εταιρικό email με το οποίο έχεις καταχωριστεί στην
+            πλατφόρμα.</span
+          >
+        </div>
+        <div class="help-item">
+          <strong>Πώς συνδέομαι με PIN;</strong
+          ><span
+            >Συμπλήρωσε το PIN του λογαριασμού σου. Αν το έχεις ξεχάσει,
+            χρησιμοποίησε την επαναφορά PIN.</span
+          >
+        </div>
+        <div class="help-item">
+          <strong>Τι κάνω στην πρώτη σύνδεση;</strong
+          ><span>Επίλεξε «Ναι» και συμπλήρωσε nickname και χώρο εργασίας.</span>
+        </div>
       </div>
-      <button type="button" class="secondary-btn modal-action" (click)="showHelpPopup = false">Κλείσιμο</button>
+      <button
+        type="button"
+        class="secondary-btn modal-action"
+        (click)="showHelpPopup = false"
+      >
+        Κλείσιμο
+      </button>
     </section>
   </div>
 
-  <div class="modal-backdrop" *ngIf="showForgotPinPopup" (click)="closeForgotPinPopup()">
-    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="forgotTitle" (click)="$event.stopPropagation()">
-      <button type="button" class="modal-close" aria-label="Κλείσιμο" [disabled]="isSendingForgotPin" (click)="closeForgotPinPopup()">×</button>
+  <div
+    class="modal-backdrop"
+    *ngIf="showForgotPinPopup"
+    (click)="closeForgotPinPopup()"
+  >
+    <section
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="forgotTitle"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="modal-close"
+        aria-label="Κλείσιμο"
+        [disabled]="isSendingForgotPin"
+        (click)="closeForgotPinPopup()"
+      >
+        ×
+      </button>
       <h3 id="forgotTitle">Επαναφορά PIN</h3>
-      <p class="modal-subtitle">Συμπλήρωσε το εταιρικό email σου για να λάβεις σύνδεσμο δημιουργίας νέου PIN.</p>
+      <p class="modal-subtitle">
+        Συμπλήρωσε το εταιρικό email σου για να λάβεις σύνδεσμο δημιουργίας νέου
+        PIN.
+      </p>
       <label for="forgotPinEmail">Εταιρικό email</label>
-      <input id="forgotPinEmail" type="email" name="forgotPinEmail" [(ngModel)]="forgotPinEmail" placeholder="user@masoutis.gr" [disabled]="isSendingForgotPin" (keyup.enter)="sendForgotPinEmail()">
-      <div class="feedback error" *ngIf="forgotPinErrorMessage">{{ forgotPinErrorMessage }}</div>
-      <div class="feedback success" *ngIf="forgotPinSuccessMessage">{{ forgotPinSuccessMessage }}</div>
+      <input
+        id="forgotPinEmail"
+        type="email"
+        name="forgotPinEmail"
+        [(ngModel)]="forgotPinEmail"
+        placeholder="user@masoutis.gr"
+        [disabled]="isSendingForgotPin"
+        (keyup.enter)="sendForgotPinEmail()"
+      />
+      <div class="feedback error" *ngIf="forgotPinErrorMessage">
+        {{ forgotPinErrorMessage }}
+      </div>
+      <div class="feedback success" *ngIf="forgotPinSuccessMessage">
+        {{ forgotPinSuccessMessage }}
+      </div>
       <div class="modal-actions">
-        <button type="button" class="secondary-btn" [disabled]="isSendingForgotPin" (click)="closeForgotPinPopup()">Ακύρωση</button>
-        <button type="button" class="primary-btn" [disabled]="isSendingForgotPin || !!forgotPinSuccessMessage" (click)="sendForgotPinEmail()">{{ isSendingForgotPin ? 'Αποστολή...' : 'Αποστολή συνδέσμου' }}</button>
+        <button
+          type="button"
+          class="secondary-btn"
+          [disabled]="isSendingForgotPin"
+          (click)="closeForgotPinPopup()"
+        >
+          Ακύρωση
+        </button>
+        <button
+          type="button"
+          class="primary-btn"
+          [disabled]="isSendingForgotPin || !!forgotPinSuccessMessage"
+          (click)="sendForgotPinEmail()"
+        >
+          {{ isSendingForgotPin ? "Αποστολή..." : "Αποστολή συνδέσμου" }}
+        </button>
       </div>
     </section>
   </div>
