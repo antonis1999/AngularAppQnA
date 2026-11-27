@@ -359,7 +359,18 @@ export class AdminManualComponent {
       img { max-width: 100%; max-height: 180mm; object-fit: contain; }
     `;
     doc.head.appendChild(style);
-    doc.body.appendChild(doc.importNode(this.manualDocument.nativeElement, true));
+    const content = doc.importNode(this.manualDocument.nativeElement, true);
+
+    const cover = content.querySelector('.manual-cover');
+
+    if (cover) {
+      const version = doc.createElement('p');
+      version.className = 'manual-version';
+      version.textContent = 'Έκδοση εγχειριδίου: 1.0.0';
+      cover.appendChild(version);
+    }
+
+    doc.body.appendChild(content);
     printWindow.focus();
     printWindow.print();
   }
