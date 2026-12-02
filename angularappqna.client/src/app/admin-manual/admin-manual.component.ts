@@ -10,6 +10,8 @@ import { CommonModule } from '@angular/common';
 })
 export class AdminManualComponent {
   @ViewChild('manualDocument') manualDocument!: ElementRef<HTMLElement>;
+  readonly version = '1.0.0';
+
   readonly sections = [
     {
       "id": "chapter-1",
@@ -366,7 +368,7 @@ export class AdminManualComponent {
     if (cover) {
       const version = doc.createElement('p');
       version.className = 'manual-version';
-      version.textContent = 'Έκδοση εγχειριδίου: 1.0.0';
+      version.textContent = `Έκδοση εγχειριδίου: ${this.version}`;
       cover.appendChild(version);
     }
 

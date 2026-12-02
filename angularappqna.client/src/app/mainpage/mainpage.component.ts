@@ -574,7 +574,7 @@ export class MainpageComponent {
       return;
     this.sectionSaving = true;
     this.http
-      .delete<any>('api/Service/DeleteSection/' + section.SectionId)
+      .post<any>('api/Service/DeleteSection/' + section.SectionId, null)
       .subscribe({
         next: (res) => {
           this.finishSectionChange(res);

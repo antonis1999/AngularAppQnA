@@ -78,7 +78,7 @@ namespace AngularAppQnA.Server.Controllers
             return new BasicResponse { IsSuccess = true };
         }
 
-        [HttpDelete("DeleteSection/{id}")]
+        [HttpPost("DeleteSection/{id}")]
         [Authorize(Roles = "99")]
         public async Task<BasicResponse> DeleteSection(int id)
         {

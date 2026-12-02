@@ -12,7 +12,7 @@
 .manual-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: center;  
   gap: 24px;
   background: #173657;
   color: white;
