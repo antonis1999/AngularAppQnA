@@ -35,7 +35,7 @@ namespace AngularAppQnA.Server.Services
 
             smtpClient.UseDefaultCredentials = false;
 
-            smtpClient.Credentials 
+            smtpClient.Credentials
                 = new NetworkCredential(
                 smtpUser,
                 smtpPassword);

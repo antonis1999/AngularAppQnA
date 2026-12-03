@@ -142,7 +142,7 @@ namespace AngularAppQnA.Server.Data
             modelBuilder.Entity<GetEmployeesResult>()
                 .HasNoKey()
                 .ToView(null);
-            
+
             modelBuilder.Entity<GetEmployeeGroupsResult>()
                 .HasNoKey()
                 .ToView(null);

@@ -419,7 +419,7 @@ class QuillMediaManager {
     private notificationService: NotificationService,
     private getVideoUploadUrl: () => string,
     private getImageUploadUrl: (() => string) | null = null,
-  ) {}
+  ) { }
 
   setup(editor: Quill): void {
     if (this.configuredEditors.has(editor as object)) {
@@ -784,16 +784,6 @@ export class EditPageComponent implements OnInit, OnDestroy {
   thematologies: Thematologia[] = [];
 
   selectedThematologia: Thematologia | null = null;
-
-  thematologiaTitle = '';
-
-  editingThematologiaId: number | null = null;
-
-  editingThematologiaTitle = '';
-
-  editingFromDate = '';
-
-  editingToDate = '';
 
   selectedTheories: QuizTheory[] = [];
 
@@ -1362,7 +1352,7 @@ export class EditPageComponent implements OnInit, OnDestroy {
           this.quizDifficultyPercent =
             this.selectedThematologia.QuizDifficultyPercent ?? 2;
 
-          this.startEditThematologia(this.selectedThematologia);
+          this.selectThematologia(this.selectedThematologia);
         }
       },
 
@@ -1432,183 +1422,6 @@ export class EditPageComponent implements OnInit, OnDestroy {
           this.notificationService.error('Σφάλμα φόρτωσης θεωριών');
         },
       });
-  }
-
-  saveThematologia(): void {
-    if (!this.thematologiaTitle.trim()) {
-      this.notificationService.warning('Συμπλήρωσε Header Θεματολογίας');
-
-      return;
-    }
-
-    const fromDate = new Date();
-
-    const toDate = new Date();
-
-    toDate.setMonth(toDate.getMonth() + 1);
-
-    const body = {
-      Title: this.thematologiaTitle,
-
-      FromDate: fromDate,
-
-      ToDate: toDate,
-    };
-
-    this.http.post<ApiResponse>('api/Service/AddThematologia', body).subscribe({
-      next: (res) => {
-        if (res.IsSuccess) {
-          this.thematologiaTitle = '';
-
-          this.loadThematologies();
-
-          this.notificationService.success(
-            'Η θεματολογία αποθηκεύτηκε επιτυχώς',
-          );
-        } else {
-          this.notificationService.warning(res.Message || 'Κάτι πήγε λάθος');
-        }
-      },
-
-      error: (err) => {
-        console.error('Save thematologia error:', err);
-
-        this.notificationService.error('Σφάλμα αποθήκευσης θεματολογίας');
-      },
-    });
-  }
-
-  startEditThematologia(item: Thematologia): void {
-    if (this.editingThematologiaId === item.Id) {
-      this.editingThematologiaId = null;
-
-      this.editingThematologiaTitle = '';
-
-      this.editingFromDate = '';
-
-      this.editingToDate = '';
-
-      return;
-    }
-
-    this.editingThematologiaId = item.Id;
-
-    this.editingThematologiaTitle = item.Title;
-
-    this.editingFromDate = item.FromDate ? item.FromDate.substring(0, 10) : '';
-
-    this.editingToDate = item.ToDate ? item.ToDate.substring(0, 10) : '';
-
-    this.selectedThematologia = item;
-
-    this.selectThematologia(item);
-  }
-
-  updateThematologia(item: Thematologia): void {
-    if (!this.editingThematologiaTitle.trim()) {
-      this.notificationService.warning('Συμπλήρωσε Header Θεματολογίας');
-
-      return;
-    }
-
-    const body = {
-      Id: item.Id,
-
-      Title: this.editingThematologiaTitle,
-
-      FromDate: this.editingFromDate
-        ? new Date(this.editingFromDate)
-        : new Date(),
-
-      ToDate: this.editingToDate
-        ? new Date(this.editingToDate)
-        : new Date(2099, 11, 31),
-    };
-
-    this.http
-      .post<ApiResponse>('api/Service/UpdateThematologia', body)
-      .subscribe({
-        next: (res) => {
-          if (res.IsSuccess) {
-            this.resetThematologiaEdit();
-
-            this.loadThematologies();
-
-            this.notificationService.success(
-              'Η θεματολογία ενημερώθηκε επιτυχώς',
-            );
-          } else {
-            this.notificationService.error(res.Message);
-          }
-        },
-
-        error: (err) => {
-          console.error('Update thematologia error:', err);
-
-          this.notificationService.error('Σφάλμα ενημέρωσης θεματολογίας');
-        },
-      });
-  }
-
-  deleteThematologia(item: Thematologia, event: MouseEvent): void {
-    event.preventDefault();
-    event.stopPropagation();
-
-    const confirmed = confirm(`Να διαγραφεί η θεματολογία "${item.Title}";`);
-
-    if (!confirmed) {
-      return;
-    }
-
-    this.http
-      .post<ApiResponse>(`api/Service/DeleteThematologia/${item.Id}`, {})
-      .subscribe({
-        next: (response) => {
-          if (!response.IsSuccess) {
-            this.notificationService.error(
-              response.Message || 'Η διαγραφή απέτυχε',
-            );
-
-            return;
-          }
-
-          this.selectedThematologia = null;
-
-          this.selectedTheories = [];
-
-          this.thematologiaTitle = '';
-
-          this.loadThematologies();
-
-          this.notificationService.success('Διαγράφηκε επιτυχώς');
-
-          this.router.navigate(['/mainpage']);
-        },
-
-        error: (err) => {
-          console.error('Delete thematologia error:', err);
-
-          this.notificationService.error('Σφάλμα διαγραφής θεματολογίας');
-        },
-      });
-  }
-
-  private resetThematologiaEdit(): void {
-    this.editingThematologiaId = null;
-
-    this.editingThematologiaTitle = '';
-
-    this.editingFromDate = '';
-
-    this.editingToDate = '';
-
-    this.selectedThematologia = null;
-
-    this.selectedTheories = [];
-
-    this.newTheoryHeader = '';
-
-    this.newTheoryDetails = '';
   }
 
   getNextDetId(): number {
@@ -1864,19 +1677,19 @@ export class EditPageComponent implements OnInit, OnDestroy {
         currentOptions.length >= 2
           ? currentOptions
           : [
-              {
-                Answer: '',
-                IsCorrect: false,
-              },
-              {
-                Answer: '',
-                IsCorrect: false,
-              },
-              {
-                Answer: '',
-                IsCorrect: false,
-              },
-            ];
+            {
+              Answer: '',
+              IsCorrect: false,
+            },
+            {
+              Answer: '',
+              IsCorrect: false,
+            },
+            {
+              Answer: '',
+              IsCorrect: false,
+            },
+          ];
 
       return;
     }
@@ -1895,25 +1708,25 @@ export class EditPageComponent implements OnInit, OnDestroy {
         currentOptions.length >= 2
           ? currentOptions
           : [
-              {
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-              },
-              {
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-              },
-              {
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-              },
-            ];
+            {
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+            },
+            {
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+            },
+            {
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+            },
+          ];
 
       return;
     }
@@ -1933,35 +1746,35 @@ export class EditPageComponent implements OnInit, OnDestroy {
         currentOptions.length >= 2
           ? currentOptions
           : [
-              {
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-              {
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-              {
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-              {
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-            ];
+            {
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+            {
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+            {
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+            {
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+          ];
 
       return;
     }
@@ -2030,22 +1843,22 @@ export class EditPageComponent implements OnInit, OnDestroy {
         currentAnswers.length >= 2
           ? currentAnswers
           : [
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-              },
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-              },
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-              },
-            ];
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+            },
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+            },
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+            },
+          ];
 
       return;
     }
@@ -2067,28 +1880,28 @@ export class EditPageComponent implements OnInit, OnDestroy {
         currentAnswers.length >= 2
           ? currentAnswers
           : [
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-              },
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-              },
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-              },
-            ];
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+            },
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+            },
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+            },
+          ];
 
       return;
     }
@@ -2111,39 +1924,39 @@ export class EditPageComponent implements OnInit, OnDestroy {
         currentAnswers.length >= 2
           ? currentAnswers
           : [
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-              {
-                AId: 0,
-                Answer: '',
-                IsCorrect: false,
-                MatchLeft: null,
-                MatchRight: null,
-                CategoryName: null,
-              },
-            ];
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+            {
+              AId: 0,
+              Answer: '',
+              IsCorrect: false,
+              MatchLeft: null,
+              MatchRight: null,
+              CategoryName: null,
+            },
+          ];
 
       return;
     }
@@ -2209,10 +2022,10 @@ export class EditPageComponent implements OnInit, OnDestroy {
         answers: item.question.Options.filter((answer) =>
           item.question.QuestionType === 4
             ? (answer.MatchLeft ?? '').trim().length > 0 &&
-              (answer.MatchRight ?? '').trim().length > 0
+            (answer.MatchRight ?? '').trim().length > 0
             : item.question.QuestionType === 5
               ? answer.Answer?.trim().length > 0 &&
-                (answer.CategoryName ?? '').trim().length > 0
+              (answer.CategoryName ?? '').trim().length > 0
               : answer.Answer?.trim().length > 0,
         )
 
@@ -2221,8 +2034,8 @@ export class EditPageComponent implements OnInit, OnDestroy {
 
             isCorrect:
               item.question.QuestionType === 3 ||
-              item.question.QuestionType === 4 ||
-              item.question.QuestionType === 5
+                item.question.QuestionType === 4 ||
+                item.question.QuestionType === 5
                 ? false
                 : answer.IsCorrect,
 
@@ -2405,8 +2218,8 @@ export class EditPageComponent implements OnInit, OnDestroy {
 
       IsCorrect:
         this.editingQuestionType === 3 ||
-        this.editingQuestionType === 4 ||
-        this.editingQuestionType === 5
+          this.editingQuestionType === 4 ||
+          this.editingQuestionType === 5
           ? false
           : answer.IsCorrect,
 
@@ -2480,10 +2293,10 @@ export class EditPageComponent implements OnInit, OnDestroy {
       .filter((answer) =>
         this.editingQuestionType === 4
           ? (answer.MatchLeft ?? '').trim().length > 0 &&
-            (answer.MatchRight ?? '').trim().length > 0
+          (answer.MatchRight ?? '').trim().length > 0
           : this.editingQuestionType === 5
             ? answer.Answer?.trim().length > 0 &&
-              (answer.CategoryName ?? '').trim().length > 0
+            (answer.CategoryName ?? '').trim().length > 0
             : answer.Answer?.trim().length > 0,
       )
 
@@ -2492,8 +2305,8 @@ export class EditPageComponent implements OnInit, OnDestroy {
 
         IsCorrect:
           this.editingQuestionType === 3 ||
-          this.editingQuestionType === 4 ||
-          this.editingQuestionType === 5
+            this.editingQuestionType === 4 ||
+            this.editingQuestionType === 5
             ? false
             : answer.IsCorrect,
 

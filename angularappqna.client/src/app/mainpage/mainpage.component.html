@@ -11,76 +11,58 @@
     <div class="sidebar-section-title">ΜΕΝΟΥ ΕΚΠΑΙΔΕΥΣΗΣ</div>
 
     <nav class="tab-menu" aria-label="Κύρια πλοήγηση">
-      <button
-        *ngIf="isAdmin"
-        type="button"
-        [class.active]="activeSection === 'theory'"
-        (click)="setSection('theory')"
-      >
+      <button *ngIf="isAdmin"
+              type="button"
+              [class.active]="activeSection === 'theory'"
+              (click)="setSection('theory')">
         Αρχική
       </button>
 
-      <button
-        type="button"
-        [class.active]="activeSection === 'presentation'"
-        (click)="setSection('presentation')"
-      >
+      <button type="button"
+              [class.active]="activeSection === 'presentation'"
+              (click)="setSection('presentation')">
         Παρουσίαση
       </button>
 
-      <button
-        type="button"
-        [class.active]="activeSection === 'quiz'"
-        (click)="setSection('quiz')"
-      >
+      <button type="button"
+              [class.active]="activeSection === 'quiz'"
+              (click)="setSection('quiz')">
         {{ isAdmin ? "Demo-Quiz" : "Quiz" }}
       </button>
-      <button
-        type="button"
-        [class.active]="activeSection === 'ranking'"
-        (click)="setSection('ranking')"
-      >
+      <button type="button"
+              [class.active]="activeSection === 'ranking'"
+              (click)="setSection('ranking')">
         Κατάταξη
       </button>
 
-      <button
-        type="button"
-        [class.active]="activeSection === 'news'"
-        (click)="setSection('news')"
-      >
+      <button type="button"
+              [class.active]="activeSection === 'news'"
+              (click)="setSection('news')">
         Νέα & Ανακοινώσεις
       </button>
 
-      <button
-        *ngIf="isAdmin"
-        type="button"
-        [class.active]="activeSection === 'employee-info'"
-        (click)="setSection('employee-info')"
-      >
+      <button *ngIf="isAdmin"
+              type="button"
+              [class.active]="activeSection === 'employee-info'"
+              (click)="setSection('employee-info')">
         Ενημέρωση εργαζομένων
       </button>
 
-      <button
-        type="button"
-        [class.active]="activeSection === 'calendar'"
-        (click)="setSection('calendar')"
-      >
+      <button type="button"
+              [class.active]="activeSection === 'calendar'"
+              (click)="setSection('calendar')">
         Ημερολόγιο
       </button>
 
-      <button
-        type="button"
-        [class.active]="activeSection === 'settings'"
-        (click)="setSection('settings')"
-      >
+      <button type="button"
+              [class.active]="activeSection === 'settings'"
+              (click)="setSection('settings')">
         Ρυθμίσεις
       </button>
-      <button
-        *ngIf="isAdmin"
-        type="button"
-        [class.active]="activeSection === 'admin-manual'"
-        (click)="setSection('admin-manual')"
-      >
+      <button *ngIf="isAdmin"
+              type="button"
+              [class.active]="activeSection === 'admin-manual'"
+              (click)="setSection('admin-manual')">
         Εγχειρίδιο χρήσης
       </button>
     </nav>
@@ -91,23 +73,22 @@
     <div class="brand">
       <img src="/safety.png" class="brand-icon" alt="Safety Campaign" />
       <div class="brand-text">
-        <img
-          src="logo-mas.webp"
-          class="logo-mas"
-          alt="Μασούτης - Οικονομικά και Ελληνικά"
-        />
+        <img src="logo-mas.webp"
+             class="logo-mas"
+             alt="Μασούτης - Οικονομικά και Ελληνικά" />
         <span class="brand-subtitle">SAFETY CAMPAIGN</span>
       </div>
     </div>
     <details class="account-menu">
       <summary class="account-summary">
-        <span class="account-avatar">{{
+        <span class="account-avatar">
+          {{
           (user?.Nickname || "A").charAt(0).toUpperCase()
-        }}</span>
-        <span class="account-name"
-          ><strong>{{ user?.Nickname || "Χρήστης" }}</strong
-          ><small>{{ getStoreName(user?.StoreId) }}</small></span
-        >
+          }}
+        </span>
+        <span class="account-name">
+          <strong>{{ user?.Nickname || "Χρήστης" }}</strong><small>{{ getStoreName(user?.StoreId) }}</small>
+        </span>
         <span class="account-chevron">⌄</span>
       </summary>
       <div class="account-dropdown">
@@ -116,10 +97,8 @@
     </details>
   </header>
 
-  <div
-    class="main-panel"
-    [class.settings-wide]="isAdmin && activeSection === 'settings'"
-  >
+  <div class="main-panel"
+       [class.settings-wide]="isAdmin && activeSection === 'settings'">
     <div class="section-card">
       <!-- ΑΡΧΙΚΗ - ΜΟΝΟ ADMIN -->
       <div *ngIf="activeSection === 'theory' && isAdmin">
@@ -129,15 +108,13 @@
 
         <div class="topic-search-field">
           <span aria-hidden="true">⌕</span>
-          <input
-            type="search"
-            class="search-input"
-            placeholder="Αναζήτηση θεματολογίας..."
-            [(ngModel)]="TitleSearchText"
-            autocomplete="off"
-            name="thematologiaSearch"
-            aria-label="Αναζήτηση θεματολογίας"
-          />
+          <input type="search"
+                 class="search-input"
+                 placeholder="Αναζήτηση θεματολογίας..."
+                 [(ngModel)]="TitleSearchText"
+                 autocomplete="off"
+                 name="thematologiaSearch"
+                 aria-label="Αναζήτηση θεματολογίας" />
         </div>
 
         <div class="topics-heading" *ngIf="topics.length > 0">
@@ -146,9 +123,7 @@
             <h2>Οι Ενοτητές μας</h2>
             <p>Επίλεξε μία θεματολογία για να δεις το περιεχόμενό της.</p>
           </div>
-          <span class="topics-total"
-            >{{ filteredTopics.length }} θεματολογίες</span
-          >
+          <span class="topics-total">{{ filteredTopics.length }} θεματολογίες</span>
         </div>
         <p *ngIf="sectionError">{{ sectionError }}</p>
         <section class="section-group" *ngFor="let group of topicGroups">
@@ -158,17 +133,15 @@
           </header>
           <p *ngIf="group.topics.length === 0">Δεν υπάρχουν θεματολογίες.</p>
           <div class="theory-list">
-            <a
-              class="theory-card clickable-theory-card"
-              *ngFor="let topic of group.topics; let i = index"
-              [class.expired-theory-card]="
+            <a class="theory-card clickable-theory-card"
+               *ngFor="let topic of group.topics; let i = index"
+               [class.expired-theory-card]="
                 isAdmin && isExpiredThematologia(topic)
               "
-              [attr.href]="'/edit/' + topic.id"
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Άνοιγμα θεματολογίας σε νέα καρτέλα"
-            >
+               [attr.href]="'/edit/' + topic.id"
+               target="_blank"
+               rel="noopener noreferrer"
+               title="Άνοιγμα θεματολογίας σε νέα καρτέλα">
               <div class="theory-number">
                 {{ i + 1 }}
               </div>
@@ -181,35 +154,25 @@
                   <span>Έως: {{ topic.toDate | date: "dd/MM/yyyy" }}</span>
                 </div>
 
-                <div
-                  class="expired-badge"
-                  *ngIf="isAdmin && isExpiredThematologia(topic)"
-                >
+                <div class="expired-badge"
+                     *ngIf="isAdmin && isExpiredThematologia(topic)">
                   Μη διαθέσιμη για χρήστες
                 </div>
 
-                <div
-                  class="preview-theory-details"
-                  *ngIf="!isAdmin && openedPreviewThematologiaId === topic.id"
-                >
-                  <div
-                    class="empty-theory"
-                    *ngIf="previewTheories.length === 0"
-                  >
+                <div class="preview-theory-details"
+                     *ngIf="!isAdmin && openedPreviewThematologiaId === topic.id">
+                  <div class="empty-theory"
+                       *ngIf="previewTheories.length === 0">
                     Δεν υπάρχουν ακόμη διαθέσιμες θεωρίες για αυτή τη
                     θεματολογία.
                   </div>
 
-                  <div
-                    class="preview-theory-item"
-                    *ngFor="let theory of previewTheories; let j = index"
-                  >
+                  <div class="preview-theory-item"
+                       *ngFor="let theory of previewTheories; let j = index">
                     <h3>{{ j + 1 }}. {{ theory.Header }}</h3>
 
-                    <div
-                      class="preview-theory-text"
-                      [innerHTML]="theory.Details"
-                    ></div>
+                    <div class="preview-theory-text"
+                         [innerHTML]="theory.Details"></div>
                   </div>
                 </div>
               </div>
@@ -230,10 +193,8 @@
               <strong>Επέλεξε θεματολογία</strong>
             </p>
 
-            <select
-              [(ngModel)]="selectedQuizThematologiaId"
-              class="quiz-topic-select"
-            >
+            <select [(ngModel)]="selectedQuizThematologiaId"
+                    class="quiz-topic-select">
               <option [ngValue]="0">Επιλέξτε θεματολογία</option>
 
               <option *ngFor="let t of thematologies" [ngValue]="t.Id">
@@ -255,23 +216,19 @@
             <p>Αποτελέσματα και επιδόσεις των συμμετεχόντων.</p>
           </div>
           <div class="points-popover-wrap">
-            <button
-              type="button"
-              class="points-info-btn"
-              [attr.aria-expanded]="showPointsPopover"
-              (click)="togglePointsPopover($event)"
-            >
+            <button type="button"
+                    class="points-info-btn"
+                    [attr.aria-expanded]="showPointsPopover"
+                    (click)="togglePointsPopover($event)">
               Πώς υπολογίζονται οι πόντοι;
             </button>
             <div class="points-card" *ngIf="showPointsPopover">
               <div class="points-card-header">
                 <strong>Υπολογισμός πόντων</strong>
-                <button
-                  type="button"
-                  class="points-card-close"
-                  aria-label="Κλείσιμο"
-                  (click)="showPointsPopover = false"
-                >
+                <button type="button"
+                        class="points-card-close"
+                        aria-label="Κλείσιμο"
+                        (click)="showPointsPopover = false">
                   ×
                 </button>
               </div>
@@ -311,11 +268,9 @@
         <div class="ranking-filters">
           <label class="ranking-field ranking-topic-field">
             <span>Θεματολογία</span>
-            <select
-              class="ranking-select"
-              [(ngModel)]="selectedRankingThematologiaId"
-              (change)="loadRanking()"
-            >
+            <select class="ranking-select"
+                    [(ngModel)]="selectedRankingThematologiaId"
+                    (change)="loadRanking()">
               <option [ngValue]="0">Επιλέξτε θεματολογία</option>
               <option *ngFor="let t of thematologies" [ngValue]="t.Id">
                 {{ t.Title }}
@@ -325,28 +280,22 @@
           <ng-container *ngIf="selectedRankingThematologiaId">
             <label class="ranking-field">
               <span>Αναζήτηση</span>
-              <input
-                type="search"
-                class="ranking-input"
-                [(ngModel)]="rankingSearch"
-                placeholder="Nickname"
-              />
+              <input type="search"
+                     class="ranking-input"
+                     [(ngModel)]="rankingSearch"
+                     placeholder="Nickname" />
             </label>
             <label class="ranking-field">
               <span>Ημερομηνία</span>
-              <input
-                type="date"
-                class="ranking-input"
-                [(ngModel)]="rankingDate"
-              />
+              <input type="date"
+                     class="ranking-input"
+                     [(ngModel)]="rankingDate" />
             </label>
             <label class="ranking-field">
               <span>Δυσκολία</span>
-              <select
-                class="ranking-input"
-                [(ngModel)]="selectedRankingDifficulty"
-                (change)="loadRanking()"
-              >
+              <select class="ranking-input"
+                      [(ngModel)]="selectedRankingDifficulty"
+                      (change)="loadRanking()">
                 <option [ngValue]="null">Όλες</option>
                 <option [ngValue]="0">Τυχαίο</option>
                 <option [ngValue]="1">Εύκολο</option>
@@ -359,12 +308,10 @@
                 <input type="checkbox" [(ngModel)]="showOnlyBestPerUser" />
                 Μόνο καλύτερη επίδοση ανά χρήστη
               </label>
-              <button
-                *ngIf="showOnlyBestPerUser || rankingSearch || rankingDate"
-                type="button"
-                class="ranking-clear-btn"
-                (click)="clearRankingFilters()"
-              >
+              <button *ngIf="showOnlyBestPerUser || rankingSearch || rankingDate"
+                      type="button"
+                      class="ranking-clear-btn"
+                      (click)="clearRankingFilters()">
                 Καθαρισμός
               </button>
             </div>
@@ -377,16 +324,12 @@
           <div *ngIf="rankingLoading" class="ranking-empty" role="status">
             Φόρτωση κατάταξης...
           </div>
-          <div
-            *ngIf="!rankingLoading && filteredRankings.length === 0"
-            class="ranking-empty"
-          >
+          <div *ngIf="!rankingLoading && filteredRankings.length === 0"
+               class="ranking-empty">
             Δεν βρέθηκαν αποτελέσματα.
           </div>
-          <div
-            *ngIf="!rankingLoading && filteredRankings.length > 0"
-            class="ranking-results"
-          >
+          <div *ngIf="!rankingLoading && filteredRankings.length > 0"
+               class="ranking-results">
             <div class="ranking-results-heading">
               <h2>Αποτελέσματα</h2>
               <span>{{ filteredRankings.length }} εγγραφές</span>
@@ -406,21 +349,16 @@
                   </tr>
                 </thead>
                 <tbody>
-                  <tr
-                    *ngFor="let r of filteredRankings; let i = index"
-                    [class.ranking-clickable]="isAdmin"
-                    (click)="isAdmin && openQuizDetails(r)"
-                    [attr.tabindex]="isAdmin ? 0 : null"
-                    (keydown.enter)="isAdmin && openQuizDetails(r)"
-                  >
+                  <tr *ngFor="let r of filteredRankings; let i = index"
+                      [class.ranking-clickable]="isAdmin"
+                      (click)="isAdmin && openQuizDetails(r)"
+                      [attr.tabindex]="isAdmin ? 0 : null"
+                      (keydown.enter)="isAdmin && openQuizDetails(r)">
                     <td>
-                      <span
-                        class="ranking-position"
-                        [class.first]="i === 0"
-                        [class.second]="i === 1"
-                        [class.third]="i === 2"
-                        >{{ i + 1 }}</span
-                      >
+                      <span class="ranking-position"
+                            [class.first]="i === 0"
+                            [class.second]="i === 1"
+                            [class.third]="i === 2">{{ i + 1 }}</span>
                     </td>
                     <td class="ranking-name">{{ r.Nickname || "Χρήστης" }}</td>
                     <td>{{ r.CorrectAnswers }}</td>
@@ -428,9 +366,7 @@
                     <td>{{ formatTime(r.TotalSeconds) }}</td>
                     <td>{{ formatDate(r.CreateDate) }}</td>
                     <td>
-                      <span class="ranking-percentage"
-                        >{{ r.Percentage }}%</span
-                      >
+                      <span class="ranking-percentage">{{ r.Percentage }}%</span>
                     </td>
                     <td>
                       <strong class="ranking-points">{{ r.Points }}</strong>
@@ -455,35 +391,29 @@
             <h1>Ημερολόγιο</h1>
             <p>Δραστηριότητες {{ calendarYear }}</p>
           </div>
-          <button
-            *ngIf="isAdmin"
-            type="button"
-            class="calendar-add-btn"
-            (click)="openCalendarEventModal()"
-          >
+          <button *ngIf="isAdmin"
+                  type="button"
+                  class="calendar-add-btn"
+                  (click)="openCalendarEventModal()">
             + Προσθήκη δραστηριότητας
           </button>
         </div>
 
         <div class="calendar-container">
           <div class="calendar-header">
-            <button
-              type="button"
-              class="calendar-arrow"
-              [disabled]="calendarMonth === 0"
-              (click)="changeCalendarMonth(-1)"
-              aria-label="Προηγούμενος μήνας"
-            >
+            <button type="button"
+                    class="calendar-arrow"
+                    [disabled]="calendarMonth === 0"
+                    (click)="changeCalendarMonth(-1)"
+                    aria-label="Προηγούμενος μήνας">
               &#10094;
             </button>
             <h2>{{ calendarMonthNames[calendarMonth] }} {{ calendarYear }}</h2>
-            <button
-              type="button"
-              class="calendar-arrow"
-              [disabled]="calendarMonth === 11"
-              (click)="changeCalendarMonth(1)"
-              aria-label="Επόμενος μήνας"
-            >
+            <button type="button"
+                    class="calendar-arrow"
+                    [disabled]="calendarMonth === 11"
+                    (click)="changeCalendarMonth(1)"
+                    aria-label="Επόμενος μήνας">
               &#10095;
             </button>
           </div>
@@ -496,34 +426,26 @@
           </p>
 
           <div class="calendar-grid">
-            <div
-              *ngFor="let weekday of calendarWeekDays"
-              class="calendar-weekday"
-            >
+            <div *ngFor="let weekday of calendarWeekDays"
+                 class="calendar-weekday">
               {{ weekday }}
             </div>
             <ng-container *ngFor="let day of calendarDays">
               <div *ngIf="!day" class="calendar-day calendar-day-empty"></div>
 
-              <div
-                *ngIf="day"
-                class="calendar-day"
-                [class.today]="isCalendarToday(day)"
-                [class.selected]="isCalendarSelected(day)"
-                (click)="selectCalendarDate(day)"
-              >
+              <div *ngIf="day"
+                   class="calendar-day"
+                   [class.today]="isCalendarToday(day)"
+                   [class.selected]="isCalendarSelected(day)"
+                   (click)="selectCalendarDate(day)">
                 <span class="calendar-day-number">{{ day.getDate() }}</span>
                 <div class="calendar-events">
-                  <div
-                    *ngFor="let event of getEventsForDate(day)"
-                    class="calendar-event"
-                    [title]="event.description || event.title"
-                  >
+                  <div *ngFor="let event of getEventsForDate(day)"
+                       class="calendar-event"
+                       [title]="event.description || event.title">
                     <div class="calendar-event-content">
-                      <span
-                        *ngIf="event.startTime || event.endTime"
-                        class="calendar-event-time"
-                      >
+                      <span *ngIf="event.startTime || event.endTime"
+                            class="calendar-event-time">
                         {{
                           event.startTime ? event.startTime.substring(0, 5) : ""
                         }}
@@ -531,18 +453,18 @@
                         {{ event.endTime ? event.endTime.substring(0, 5) : "" }}
                       </span>
 
-                      <span class="calendar-event-title">{{
+                      <span class="calendar-event-title">
+                        {{
                         event.title
-                      }}</span>
+                        }}
+                      </span>
                     </div>
-                    <button
-                      *ngIf="isAdmin"
-                      type="button"
-                      class="calendar-event-delete"
-                      [disabled]="deletingCalendarEventId !== null"
-                      (click)="deleteCalendarEvent(event, $event)"
-                      aria-label="Διαγραφή δραστηριότητας"
-                    >
+                    <button *ngIf="isAdmin"
+                            type="button"
+                            class="calendar-event-delete"
+                            [disabled]="deletingCalendarEventId !== null"
+                            (click)="deleteCalendarEvent(event, $event)"
+                            aria-label="Διαγραφή δραστηριότητας">
                       ×
                     </button>
                   </div>
@@ -553,96 +475,76 @@
         </div>
       </section>
 
-      <div
-        *ngIf="
+      <div *ngIf="
           activeSection === 'calendar' && isAdmin && showCalendarEventModal
         "
-        class="calendar-modal-backdrop"
-        (click)="closeCalendarEventModal()"
-      >
-        <div
-          class="calendar-modal"
-          role="dialog"
-          aria-modal="true"
-          (click)="$event.stopPropagation()"
-        >
+           class="calendar-modal-backdrop"
+           (click)="closeCalendarEventModal()">
+        <div class="calendar-modal"
+             role="dialog"
+             aria-modal="true"
+             (click)="$event.stopPropagation()">
           <div class="calendar-modal-header">
             <h2>Προσθήκη δραστηριότητας</h2>
-            <button
-              type="button"
-              class="calendar-modal-close"
-              (click)="closeCalendarEventModal()"
-              aria-label="Κλείσιμο"
-            >
+            <button type="button"
+                    class="calendar-modal-close"
+                    (click)="closeCalendarEventModal()"
+                    aria-label="Κλείσιμο">
               ×
             </button>
           </div>
           <form (ngSubmit)="addCalendarEvent()">
             <label for="calendarTitle">Τίτλος *</label>
-            <input
-              id="calendarTitle"
-              name="calendarTitle"
-              type="text"
-              maxlength="200"
-              required
-              [(ngModel)]="calendarEventTitle"
-              placeholder="π.χ. Quiz Ασφάλειας"
-            />
+            <input id="calendarTitle"
+                   name="calendarTitle"
+                   type="text"
+                   maxlength="200"
+                   required
+                   [(ngModel)]="calendarEventTitle"
+                   placeholder="π.χ. Quiz Ασφάλειας" />
 
             <label for="calendarDate">Ημερομηνία *</label>
-            <input
-              id="calendarDate"
-              name="calendarDate"
-              type="date"
-              required
-              [min]="calendarYear + '-01-01'"
-              [max]="calendarYear + '-12-31'"
-              [(ngModel)]="calendarEventDate"
-            />
+            <input id="calendarDate"
+                   name="calendarDate"
+                   type="date"
+                   required
+                   [min]="calendarYear + '-01-01'"
+                   [max]="calendarYear + '-12-31'"
+                   [(ngModel)]="calendarEventDate" />
 
             <div class="calendar-time-row">
               <div>
                 <label for="calendarStartTime">Ώρα έναρξης (προαιρετική)</label>
-                <input
-                  id="calendarStartTime"
-                  name="calendarStartTime"
-                  type="time"
-                  [(ngModel)]="calendarEventStartTime"
-                />
+                <input id="calendarStartTime"
+                       name="calendarStartTime"
+                       type="time"
+                       [(ngModel)]="calendarEventStartTime" />
               </div>
               <div>
                 <label for="calendarEndTime"> Ώρα λήξης (προαιρετική) </label>
-                <input
-                  id="calendarEndTime"
-                  name="calendarEndTime"
-                  type="time"
-                  [(ngModel)]="calendarEventEndTime"
-                />
+                <input id="calendarEndTime"
+                       name="calendarEndTime"
+                       type="time"
+                       [(ngModel)]="calendarEventEndTime" />
               </div>
             </div>
 
             <label for="calendarDescription">Περιγραφή (προαιρετική)</label>
-            <textarea
-              id="calendarDescription"
-              name="calendarDescription"
-              rows="3"
-              [(ngModel)]="calendarEventDescription"
-            ></textarea>
+            <textarea id="calendarDescription"
+                      name="calendarDescription"
+                      rows="3"
+                      [(ngModel)]="calendarEventDescription"></textarea>
 
             <div class="calendar-modal-actions">
-              <button
-                type="button"
-                class="calendar-cancel-btn"
-                [disabled]="calendarSaving"
-                (click)="closeCalendarEventModal()"
-              >
+              <button type="button"
+                      class="calendar-cancel-btn"
+                      [disabled]="calendarSaving"
+                      (click)="closeCalendarEventModal()">
                 Ακύρωση
               </button>
-              <button
-                type="submit"
-                class="calendar-add-btn"
-                [disabled]="calendarSaving"
-              >
+              <button type="submit"
+                      class="calendar-add-btn"
+                      [disabled]="calendarSaving">
                 {{ calendarSaving ? "Αποθήκευση..." : "Αποθήκευση" }}
               </button>
             </div>
@@ -651,24 +553,18 @@
       </div>
 
       <!-- ΕΝΗΜΕΡΩΣΗ ΕΡΓΑΖΟΜΕΝΩΝ -->
-      <section
-        *ngIf="isAdmin && activeSection === 'employee-info'"
-        class="employee-directory"
-        style="display: flex; flex-direction: column; gap: 24px; width: 100%"
-      >
+      <section *ngIf="isAdmin && activeSection === 'employee-info'"
+               class="employee-directory"
+               style="display: flex; flex-direction: column; gap: 24px; width: 100%">
         <h3>Ενημέρωση εργαζομένων</h3>
 
-        <div
-          class="employee-filters"
-          style="display: flex; flex-direction: column; gap: 16px; width: 100%"
-        >
+        <div class="employee-filters"
+             style="display: flex; flex-direction: column; gap: 16px; width: 100%">
           <label>
             Αναζήτηση
-            <input
-              type="search"
-              [(ngModel)]="messageFilters.search"
-              placeholder="Όνομα, επώνυμο, email, τμήμα"
-            />
+            <input type="search"
+                   [(ngModel)]="messageFilters.search"
+                   placeholder="Όνομα, επώνυμο, email, τμήμα" />
           </label>
           <label>
             Θέση εργασίας
@@ -700,25 +596,19 @@
         </div>
 
         <div class="employee-actions">
-          <button
-            type="button"
-            [disabled]="!directoryLoaded"
-            (click)="searchMessageEmployees()"
-          >
+          <button type="button"
+                  [disabled]="!directoryLoaded"
+                  (click)="searchMessageEmployees()">
             Αναζήτηση
           </button>
-          <button
-            type="button"
-            [disabled]="!directoryLoaded"
-            (click)="searchMessageEmployees(true)"
-          >
+          <button type="button"
+                  [disabled]="!directoryLoaded"
+                  (click)="searchMessageEmployees(true)">
             Εμφάνιση όλων
           </button>
-          <button
-            type="button"
-            class="employee-clear-filters"
-            (click)="clearMessageEmployeeFilters()"
-          >
+          <button type="button"
+                  class="employee-clear-filters"
+                  (click)="clearMessageEmployeeFilters()">
             Καθαρισμός φίλτρων
           </button>
         </div>
@@ -731,15 +621,13 @@
           </button>
         </p>
 
-        <div
-          *ngIf="messageSearched"
-          style="display: flex; flex-direction: column; gap: 16px; width: 100%"
-        >
+        <div *ngIf="messageSearched"
+             style="display: flex; flex-direction: column; gap: 16px; width: 100%">
           <div class="employee-actions">
-            <strong
-              >Επιλεγμένοι: {{ selectedEmployeeIds.size }} /
-              {{ messageResults.length }}</strong
-            >
+            <strong>
+              Επιλεγμένοι: {{ selectedEmployeeIds.size }} /
+              {{ messageResults.length }}
+            </strong>
             <button type="button" (click)="selectAllMessageEmployees(true)">
               Επιλογή όλων
             </button>
@@ -747,10 +635,8 @@
               Αποεπιλογή όλων
             </button>
           </div>
-          <div
-            class="employee-table-wrap"
-            style="width: 100%; overflow-x: auto"
-          >
+          <div class="employee-table-wrap"
+               style="width: 100%; overflow-x: auto">
             <table class="employee-table">
               <thead>
                 <tr>
@@ -764,15 +650,13 @@
               <tbody>
                 <tr *ngFor="let e of visibleMessageEmployees">
                   <td>
-                    <input
-                      type="checkbox"
-                      [disabled]="!e.Email?.trim()"
-                      [checked]="selectedEmployeeIds.has(e.EmployeeId)"
-                      (change)="
+                    <input type="checkbox"
+                           [disabled]="!e.Email?.trim()"
+                           [checked]="selectedEmployeeIds.has(e.EmployeeId)"
+                           (change)="
                         toggleMessageEmployee(e, $any($event.target).checked)
                       "
-                      [attr.aria-label]="e.Surname + ' ' + e.Name"
-                    />
+                           [attr.aria-label]="e.Surname + ' ' + e.Name" />
                   </td>
                   <td>{{ e.Surname }} {{ e.Name }}</td>
                   <td>{{ e.Email || "Χωρίς email" }}</td>
@@ -783,68 +667,52 @@
             </table>
           </div>
           <div class="employee-actions">
-            <button
-              type="button"
-              [disabled]="messagePage === 1"
-              (click)="messagePage = messagePage - 1"
-            >
+            <button type="button"
+                    [disabled]="messagePage === 1"
+                    (click)="messagePage = messagePage - 1">
               Προηγούμενη
             </button>
             <span>{{ messagePage }} / {{ messagePageCount }}</span>
-            <button
-              type="button"
-              [disabled]="messagePage >= messagePageCount"
-              (click)="messagePage = messagePage + 1"
-            >
+            <button type="button"
+                    [disabled]="messagePage >= messagePageCount"
+                    (click)="messagePage = messagePage + 1">
               Επόμενη
             </button>
           </div>
         </div>
 
-        <div
-          class="employee-compose"
-          style="display: flex; flex-direction: column; gap: 18px; width: 100%"
-        >
+        <div class="employee-compose"
+             style="display: flex; flex-direction: column; gap: 18px; width: 100%">
           <h3>Σύνταξη ενημέρωσης</h3>
-          <label
-            style="display: flex; flex-direction: column; gap: 8px; width: 100%"
-          >
+          <label style="display: flex; flex-direction: column; gap: 8px; width: 100%">
             Θέμα
-            <input
-              type="text"
-              [(ngModel)]="employeeSubject"
-              maxlength="200"
-              placeholder="Θέμα ενημέρωσης"
-              style="width: 100%; box-sizing: border-box"
-            />
+            <input type="text"
+                   [(ngModel)]="employeeSubject"
+                   maxlength="200"
+                   placeholder="Θέμα ενημέρωσης"
+                   style="width: 100%; box-sizing: border-box" />
           </label>
-          <label
-            style="display: flex; flex-direction: column; gap: 8px; width: 100%"
-          >
+          <label style="display: flex; flex-direction: column; gap: 8px; width: 100%">
             Περιγραφή
-            <textarea
-              rows="8"
-              [(ngModel)]="employeeMessage"
-              maxlength="5000"
-              placeholder="Γράψτε την ενημέρωση..."
-              style="width: 100%; box-sizing: border-box; resize: vertical"
-            ></textarea>
+            <textarea rows="8"
+                      [(ngModel)]="employeeMessage"
+                      maxlength="5000"
+                      placeholder="Γράψτε την ενημέρωση..."
+                      style="width: 100%; box-sizing: border-box; resize: vertical"></textarea>
           </label>
           <p>
             Επιλεγμένοι παραλήπτες:
             <strong>{{ selectedEmployeeIds.size }}</strong>
           </p>
           <div style="display: flex; justify-content: flex-end; width: 100%">
-            <button
-              type="button"
-              class="save-user-btn"
-              [disabled]="
+            <button type="button"
+                    class="save-user-btn"
+                    [disabled]="
                 selectedEmployeeIds.size === 0 ||
                 !employeeSubject.trim() ||
                 !employeeMessage.trim()
               "
-              (click)="sendEmployeeNotification()"
-            >
+                    (click)="sendEmployeeNotification()">
               Αποστολή ενημέρωσης
             </button>
           </div>
@@ -863,26 +731,20 @@
           <p *ngIf="!isAdmin">Διαχείριση ρυθμίσεων λογαριασμού.</p>
         </div>
 
-        <nav
-          *ngIf="isAdmin"
-          class="settings-tabs"
-          aria-label="Διαχείριση ρυθμίσεων"
-        >
-          <button
-            type="button"
-            [class.active]="activeSettingsTab === 'sections'"
-            [attr.aria-pressed]="activeSettingsTab === 'sections'"
-            (click)="activeSettingsTab = 'sections'"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+        <nav *ngIf="isAdmin"
+             class="settings-tabs"
+             aria-label="Διαχείριση ρυθμίσεων">
+          <button type="button"
+                  [class.active]="activeSettingsTab === 'sections'"
+                  [attr.aria-pressed]="activeSettingsTab === 'sections'"
+                  (click)="activeSettingsTab = 'sections'">
+            <svg aria-hidden="true"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="7" rx="1.5" />
               <rect x="14" y="3" width="7" height="7" rx="1.5" />
               <rect x="3" y="14" width="7" height="7" rx="1.5" />
@@ -890,35 +752,27 @@
             </svg>
             <span>Διαχείριση ενοτήτων &amp; θεματολογιών</span>
           </button>
-          <button
-            type="button"
-            [class.active]="activeSettingsTab === 'users'"
-            [attr.aria-pressed]="activeSettingsTab === 'users'"
-            (click)="activeSettingsTab = 'users'"
-          >
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.7"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
+          <button type="button"
+                  [class.active]="activeSettingsTab === 'users'"
+                  [attr.aria-pressed]="activeSettingsTab === 'users'"
+                  (click)="activeSettingsTab = 'users'">
+            <svg aria-hidden="true"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.7"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
               <circle cx="9" cy="8" r="3" />
-              <path
-                d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 20v-2a5 5 0 0 0-4-5"
-              />
+              <path d="M3 20v-2a6 6 0 0 1 12 0v2M16 5a3 3 0 0 1 0 6M21 20v-2a5 5 0 0 0-4-5" />
             </svg>
             <span>Διαχείριση χρηστών</span>
           </button>
         </nav>
 
-        <section
-          *ngIf="isAdmin"
-          [hidden]="activeSettingsTab !== 'sections'"
-          class="settings-card section-manager"
-        >
+        <section *ngIf="isAdmin"
+                 [hidden]="activeSettingsTab !== 'sections'"
+                 class="settings-card section-manager">
           <p class="manager-error" *ngIf="sectionError">{{ sectionError }}</p>
           <div class="manager-grid">
             <article class="manager-column">
@@ -927,42 +781,30 @@
                 <span>{{ sections.length }}</span>
               </header>
               <div class="section-form">
-                <input
-                  [(ngModel)]="sectionTitle"
-                  maxlength="200"
-                  placeholder="Τίτλος ενότητας"
-                  aria-label="Τίτλος ενότητας"
-                />
-                <button
-                  class="save-header-btn"
-                  [disabled]="sectionSaving || !sectionTitle.trim()"
-                  (click)="saveSection()"
-                >
+                <input [(ngModel)]="sectionTitle"
+                       maxlength="200"
+                       placeholder="Τίτλος ενότητας"
+                       aria-label="Τίτλος ενότητας" />
+                <button class="save-header-btn"
+                        [disabled]="sectionSaving || !sectionTitle.trim()"
+                        (click)="saveSection()">
                   {{ editingSectionId === null ? "Προσθήκη" : "Αποθήκευση" }}
                 </button>
-                <button
-                  *ngIf="editingSectionId !== null"
-                  (click)="cancelSection()"
-                >
+                <button *ngIf="editingSectionId !== null"
+                        (click)="cancelSection()">
                   Ακύρωση
                 </button>
               </div>
               <div class="manager-list">
-                <div
-                  class="section-manage-row"
-                  *ngFor="let section of sections"
-                >
+                <div class="section-manage-row"
+                     *ngFor="let section of sections">
                   <strong>{{ section.Title }}</strong>
-                  <button
-                    [disabled]="sectionSaving"
-                    (click)="editSection(section)"
-                  >
+                  <button [disabled]="sectionSaving"
+                          (click)="editSection(section)">
                     Μετονομασία
                   </button>
-                  <button
-                    [disabled]="sectionSaving"
-                    (click)="deleteSection(section)"
-                  >
+                  <button [disabled]="sectionSaving"
+                          (click)="deleteSection(section)">
                     Διαγραφή
                   </button>
                 </div>
@@ -974,48 +816,64 @@
                 <span>{{ topics.length }}</span>
               </header>
               <div class="section-form">
-                <input
-                  [(ngModel)]="thematologiaTitle"
-                  placeholder="Τίτλος θεματολογίας"
-                  aria-label="Τίτλος θεματολογίας"
-                />
-                <select
-                  [(ngModel)]="newThematologiaSectionId"
-                  aria-label="Ενότητα νέας θεματολογίας"
-                >
+                <input [(ngModel)]="thematologiaTitle"
+                       placeholder="Τίτλος θεματολογίας"
+                       aria-label="Τίτλος θεματολογίας" />
+                <select [(ngModel)]="newThematologiaSectionId"
+                        aria-label="Ενότητα νέας θεματολογίας">
                   <option [ngValue]="null">Χωρίς ενότητα</option>
-                  <option
-                    *ngFor="let section of sections"
-                    [ngValue]="section.SectionId"
-                  >
+                  <option *ngFor="let section of sections"
+                          [ngValue]="section.SectionId">
                     {{ section.Title }}
                   </option>
                 </select>
-                <button
-                  class="save-header-btn"
-                  [disabled]="!thematologiaTitle.trim()"
-                  (click)="saveThematologia()"
-                >
+                <button class="save-header-btn"
+                        [disabled]="sectionSaving || !thematologiaTitle.trim()"
+                        (click)="saveThematologia()">
                   Προσθήκη θεματολογίας
                 </button>
               </div>
               <div class="manager-list">
-                <div class="section-manage-row" *ngFor="let topic of topics">
-                  <strong>{{ topic.title }}</strong>
-                  <select
-                    [ngModel]="getTopicSection(topic.id)"
-                    (ngModelChange)="updateTopicSection(topic.id, $event)"
-                    [disabled]="sectionSaving"
-                    [attr.aria-label]="topic.title"
-                  >
+                <div class="section-manage-row topic-management-row" *ngFor="let topic of thematologies">
+                  <div class="topic-management-heading">
+                    <strong>{{ topic.Title }}</strong>
+                    <small>{{ topic.FromDate | date: "dd/MM/yyyy" }} – {{ topic.ToDate | date: "dd/MM/yyyy" }}</small>
+                  </div>
+                  <select [ngModel]="getTopicSection(topic.Id)"
+                          (ngModelChange)="updateTopicSection(topic.Id, $event)"
+                          [disabled]="sectionSaving"
+                          [attr.aria-label]="topic.Title">
                     <option [ngValue]="null">Χωρίς ενότητα</option>
-                    <option
-                      *ngFor="let section of sections"
-                      [ngValue]="section.SectionId"
-                    >
+                    <option *ngFor="let section of sections" [ngValue]="section.SectionId">
                       {{ section.Title }}
                     </option>
                   </select>
+                  <div class="topic-management-actions">
+                    <button type="button" [disabled]="sectionSaving" (click)="startEditThematologia(topic)">
+                      Μετονομασία / Διάρκεια
+                    </button>
+                    <button type="button" [disabled]="sectionSaving" (click)="deleteThematologia(topic)">
+                      Διαγραφή
+                    </button>
+                  </div>
+                  <div class="topic-management-form" *ngIf="editingThematologiaId === topic.Id">
+                    <label>
+                      Τίτλος
+                      <input type="text" [(ngModel)]="editingThematologiaTitle" [disabled]="sectionSaving" />
+                    </label>
+                    <label>
+                      Από
+                      <input type="date" [(ngModel)]="editingFromDate" [disabled]="sectionSaving" />
+                    </label>
+                    <label>
+                      Έως
+                      <input type="date" [(ngModel)]="editingToDate" [disabled]="sectionSaving" />
+                    </label>
+                    <div class="topic-management-actions">
+                      <button type="button" class="topic-save-btn" [disabled]="sectionSaving || !editingThematologiaTitle.trim()" (click)="updateThematologia(topic)">Αποθήκευση</button>
+                      <button type="button" [disabled]="sectionSaving" (click)="cancelThematologiaEdit()">Ακύρωση</button>
+                    </div>
+                  </div>
                 </div>
               </div>
             </article>
@@ -1023,11 +881,9 @@
         </section>
 
         <!-- ADMIN -->
-        <div
-          *ngIf="isAdmin"
-          [hidden]="activeSettingsTab !== 'users'"
-          class="settings-card admin-settings-card"
-        >
+        <div *ngIf="isAdmin"
+             [hidden]="activeSettingsTab !== 'users'"
+             class="settings-card admin-settings-card">
           <div class="settings-header-row">
             <div class="settings-header-left">
               <div>
@@ -1036,34 +892,26 @@
             </div>
 
             <div class="settings-actions-row">
-              <button
-                type="button"
-                class="settings-action-btn"
-                (click)="downloadUsersExcelTemplate()"
-              >
+              <button type="button"
+                      class="settings-action-btn"
+                      (click)="downloadUsersExcelTemplate()">
                 Λήψη φόρμας Excel
               </button>
 
-              <label
-                for="importUsersExcel"
-                class="settings-action-btn import-label"
-              >
+              <label for="importUsersExcel"
+                     class="settings-action-btn import-label">
                 Εισαγωγή Excel
               </label>
 
-              <input
-                id="importUsersExcel"
-                type="file"
-                accept=".xlsx,.xls"
-                hidden
-                (change)="importUsersExcel($event)"
-              />
+              <input id="importUsersExcel"
+                     type="file"
+                     accept=".xlsx,.xls"
+                     hidden
+                     (change)="importUsersExcel($event)" />
 
-              <button
-                type="button"
-                class="settings-action-btn add-user-btn"
-                (click)="openAddUserForm()"
-              >
+              <button type="button"
+                      class="settings-action-btn add-user-btn"
+                      (click)="openAddUserForm()">
                 Προσθήκη χρήστη
               </button>
             </div>
@@ -1081,27 +929,21 @@
               <div class="pin-input-group">
                 <label>Email</label>
 
-                <input
-                  type="email"
-                  [(ngModel)]="newUserEmail"
-                  placeholder="π.χ. user@masoutis.gr"
-                />
+                <input type="email"
+                       [(ngModel)]="newUserEmail"
+                       placeholder="π.χ. user@masoutis.gr" />
               </div>
 
               <div class="add-user-buttons">
-                <button
-                  type="button"
-                  class="cancel-user-btn"
-                  (click)="cancelAddUser()"
-                >
+                <button type="button"
+                        class="cancel-user-btn"
+                        (click)="cancelAddUser()">
                   Ακύρωση
                 </button>
 
-                <button
-                  type="button"
-                  class="save-user-btn"
-                  (click)="saveNewUser()"
-                >
+                <button type="button"
+                        class="save-user-btn"
+                        (click)="saveNewUser()">
                   Αποθήκευση
                 </button>
               </div>
@@ -1111,58 +953,51 @@
           <div class="employee-directory">
             <h3>Διαχείριση εργαζομένων</h3>
             <div class="employee-filters">
-              <label
-                >Αναζήτηση<input
-                  [(ngModel)]="settingsFilters.search"
-                  placeholder="Όνομα, επώνυμο, email, τμήμα" /></label
-              ><label
-                >Θέση εργασίας<select [(ngModel)]="settingsFilters.descr">
+              <label>
+                Αναζήτηση<input [(ngModel)]="settingsFilters.search"
+                                placeholder="Όνομα, επώνυμο, email, τμήμα" />
+              </label><label>
+                Θέση εργασίας<select [(ngModel)]="settingsFilters.descr">
                   <option value="">Όλες</option>
                   <option *ngFor="let p of employeePositions" [value]="p">
                     {{ p }}
                   </option>
-                </select></label
-              ><label
-                >Τμήμα<select [(ngModel)]="settingsFilters.subpart">
+                </select>
+              </label><label>
+                Τμήμα<select [(ngModel)]="settingsFilters.subpart">
                   <option value="">Όλα</option>
                   <option *ngFor="let d of employeeDepartments" [value]="d">
                     {{ d }}
                   </option>
-                </select></label
-              ><label
-                >Κατάστημα<select [(ngModel)]="settingsFilters.store">
+                </select>
+              </label><label>
+                Κατάστημα<select [(ngModel)]="settingsFilters.store">
                   <option value="">Όλα</option>
                   <option *ngFor="let s of employeeStores" [value]="s">
                     {{ s }}
                   </option>
-                </select></label
-              ><label
-                >Κατάσταση<select [(ngModel)]="settingsFilters.status">
+                </select>
+              </label><label>
+                Κατάσταση<select [(ngModel)]="settingsFilters.status">
                   <option value="">Όλες</option>
                   <option value="active">Ενεργός</option>
                   <option value="inactive">Ανενεργός</option>
                   <option value="none">Χωρίς λογαριασμό</option>
-                </select></label
-              >
+                </select>
+              </label>
             </div>
             <div class="employee-actions">
-              <button
-                type="button"
-                [disabled]="!directoryLoaded"
-                (click)="searchEmployees()"
-              >
-                Αναζήτηση</button
-              ><button
-                type="button"
-                [disabled]="!directoryLoaded"
-                (click)="searchEmployees(true)"
-              >
-                Εμφάνιση όλων</button
-              ><button
-                type="button"
-                class="employee-clear-filters"
-                (click)="clearSettingsEmployeeFilters()"
-              >
+              <button type="button"
+                      [disabled]="!directoryLoaded"
+                      (click)="searchEmployees()">
+                Αναζήτηση
+              </button><button type="button"
+                               [disabled]="!directoryLoaded"
+                               (click)="searchEmployees(true)">
+                Εμφάνιση όλων
+              </button><button type="button"
+                               class="employee-clear-filters"
+                               (click)="clearSettingsEmployeeFilters()">
                 Καθαρισμός φίλτρων
               </button>
             </div>
@@ -1192,11 +1027,9 @@
                   <tbody>
                     <tr *ngFor="let e of visibleSettingsEmployees">
                       <td>
-                        <button
-                          class="employee-name"
-                          type="button"
-                          (click)="selectDirectoryEmployee(e)"
-                        >
+                        <button class="employee-name"
+                                type="button"
+                                (click)="selectDirectoryEmployee(e)">
                           {{ e.Surname }} {{ e.Name }}
                         </button>
                       </td>
@@ -1217,18 +1050,13 @@
                 </table>
               </div>
               <div class="employee-actions">
-                <button
-                  type="button"
-                  [disabled]="settingsPage === 1"
-                  (click)="settingsPage = settingsPage - 1"
-                >
-                  Προηγούμενη</button
-                ><span>{{ settingsPage }} / {{ settingsPageCount }}</span
-                ><button
-                  type="button"
-                  [disabled]="settingsPage >= settingsPageCount"
-                  (click)="settingsPage = settingsPage + 1"
-                >
+                <button type="button"
+                        [disabled]="settingsPage === 1"
+                        (click)="settingsPage = settingsPage - 1">
+                  Προηγούμενη
+                </button><span>{{ settingsPage }} / {{ settingsPageCount }}</span><button type="button"
+                                                                                          [disabled]="settingsPage >= settingsPageCount"
+                                                                                          (click)="settingsPage = settingsPage + 1">
                   Επόμενη
                 </button>
               </div>
@@ -1239,19 +1067,16 @@
             </p>
           </div>
           <div class="employee-filters">
-            <label
-              >Αναζήτηση υπάρχοντος λογαριασμού<input
-                [(ngModel)]="userSearchText"
-                placeholder="Email ή nickname"
-            /></label>
+            <label>
+              Αναζήτηση υπάρχοντος λογαριασμού<input [(ngModel)]="userSearchText"
+                                                     placeholder="Email ή nickname" />
+            </label>
           </div>
           <div class="search-results" *ngIf="userSearchText.trim()">
-            <button
-              type="button"
-              class="employee-name"
-              *ngFor="let u of filteredUsers.slice(0, 25)"
-              (click)="selectUserFromPopup(u); selectedEmployee = null"
-            >
+            <button type="button"
+                    class="employee-name"
+                    *ngFor="let u of filteredUsers.slice(0, 25)"
+                    (click)="selectUserFromPopup(u); selectedEmployee = null">
               {{ u.Email }}
             </button>
           </div>
@@ -1287,17 +1112,15 @@
                 <span>Κατάσταση</span>
 
                 <div class="user-status">
-                  <span
-                    class="status-badge"
-                    [class.active]="
+                  <span class="status-badge"
+                        [class.active]="
                       selectedPopupUser.RoleId === 99 ||
                       selectedPopupUser.IsActive
                     "
-                    [class.inactive]="
+                        [class.inactive]="
                       selectedPopupUser.RoleId !== 99 &&
                       !selectedPopupUser.IsActive
-                    "
-                  >
+                    ">
                     {{
                       selectedPopupUser.RoleId === 99 ||
                       selectedPopupUser.IsActive
@@ -1307,11 +1130,9 @@
                   </span>
 
                   <label class="switch" *ngIf="selectedPopupUser.RoleId !== 99">
-                    <input
-                      type="checkbox"
-                      [checked]="selectedPopupUser.IsActive"
-                      (change)="toggleUserActive(selectedPopupUser)"
-                    />
+                    <input type="checkbox"
+                           [checked]="selectedPopupUser.IsActive"
+                           (change)="toggleUserActive(selectedPopupUser)" />
 
                     <span class="slider"></span>
                   </label>
@@ -1327,27 +1148,21 @@
               <div class="pin-change-area">
                 <div class="pin-input-group">
                   <label>Νέο PIN</label>
-                  <input
-                    type="password"
-                    [(ngModel)]="newPin"
-                    placeholder="Εισάγετε νέο PIN"
-                  />
+                  <input type="password"
+                         [(ngModel)]="newPin"
+                         placeholder="Εισάγετε νέο PIN" />
                 </div>
 
                 <div class="pin-input-group">
                   <label>Επιβεβαίωση PIN</label>
-                  <input
-                    type="password"
-                    [(ngModel)]="confirmPin"
-                    placeholder="Επιβεβαιώστε νέο PIN"
-                  />
+                  <input type="password"
+                         [(ngModel)]="confirmPin"
+                         placeholder="Επιβεβαιώστε νέο PIN" />
                 </div>
 
-                <button
-                  type="button"
-                  class="save-pin-btn"
-                  (click)="changeUserPin()"
-                >
+                <button type="button"
+                        class="save-pin-btn"
+                        (click)="changeUserPin()">
                   Αποθήκευση PIN
                 </button>
               </div>
@@ -1356,10 +1171,8 @@
         </div>
 
         <!-- USER -->
-        <div
-          *ngIf="!isAdmin && user"
-          class="selected-user-card user-own-settings-card"
-        >
+        <div *ngIf="!isAdmin && user"
+             class="selected-user-card user-own-settings-card">
           <div class="selected-user-title">
             <h3>Στοιχεία λογαριασμού</h3>
           </div>
@@ -1395,27 +1208,21 @@
           <div class="pin-change-area">
             <div class="pin-input-group">
               <label>Νέο PIN</label>
-              <input
-                type="password"
-                [(ngModel)]="newPin"
-                placeholder="Εισάγετε νέο PIN"
-              />
+              <input type="password"
+                     [(ngModel)]="newPin"
+                     placeholder="Εισάγετε νέο PIN" />
             </div>
 
             <div class="pin-input-group">
               <label>Επιβεβαίωση PIN</label>
-              <input
-                type="password"
-                [(ngModel)]="confirmPin"
-                placeholder="Επιβεβαιώστε νέο PIN"
-              />
+              <input type="password"
+                     [(ngModel)]="confirmPin"
+                     placeholder="Επιβεβαιώστε νέο PIN" />
             </div>
 
-            <button
-              type="button"
-              class="save-pin-btn"
-              (click)="changeUserPin()"
-            >
+            <button type="button"
+                    class="save-pin-btn"
+                    (click)="changeUserPin()">
               Αποθήκευση PIN
             </button>
           </div>

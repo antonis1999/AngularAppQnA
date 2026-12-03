@@ -3047,6 +3047,7 @@ a.theory-card {
     min-width: 0;
   }
 }
+
 .main-panel.settings-wide {
   max-width: none;
   width: 100%;
@@ -3237,6 +3238,70 @@ a.theory-card {
 .section-manager .manager-topics .section-manage-row {
   display: grid;
   grid-template-columns: minmax(0,1.2fr) minmax(0,1fr);
+}
+
+.topic-management-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+  .topic-management-heading small {
+    color: #64748b;
+    font-size: 12px;
+  }
+
+.topic-management-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topic-management-form {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid #dce5ed;
+  border-radius: 10px;
+  background: #f5f8fb;
+}
+
+  .topic-management-form label {
+    display: grid;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 0;
+  }
+
+    .topic-management-form label:first-child {
+      grid-column: 1 / -1;
+    }
+
+  .topic-management-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 8px;
+    border: 1px solid #d5e0eb;
+    border-radius: 8px;
+    font: inherit;
+    background: #fff;
+  }
+
+.section-manager .manager-list .topic-save-btn {
+  background: #173657;
+  color: #fff;
+  border-color: #173657;
+}
+
+@media (max-width: 600px) {
+  .topic-management-form {
+    grid-template-columns: 1fr;
+  }
 }
 
 .section-manager .manager-topics select {

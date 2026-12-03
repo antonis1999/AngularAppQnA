@@ -80,7 +80,7 @@ internal class Program
 
         builder.Services.Configure<EmailSettings>(
             builder.Configuration.GetSection("EmailSettings"));
-        
+
 
         // Services
         builder.Services.AddScoped<AuditService>();

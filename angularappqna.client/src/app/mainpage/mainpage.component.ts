@@ -48,6 +48,10 @@ export class MainpageComponent {
   sectionSaving = false;
   sectionError = '';
   thematologiaTitle = '';
+  editingThematologiaId: number | null = null;
+  editingThematologiaTitle = '';
+  editingFromDate = '';
+  editingToDate = '';
   thematologies: Thematologia[] = [];
   openedPreviewThematologiaId: number | null = null;
   previewTheories: any[] = [];
@@ -143,7 +147,7 @@ export class MainpageComponent {
     private router: Router,
     private authService: AuthService,
     private calendarService: CalendarService,
-  ) {}
+  ) { }
 
   ngOnInit(): void {
     const data = localStorage.getItem('currentUser');
@@ -446,8 +450,8 @@ export class MainpageComponent {
     this.selectedEmployeeIds = new Set(
       checked
         ? this.messageResults
-            .filter((e) => !!e.Email?.trim())
-            .map((e) => e.EmployeeId)
+          .filter((e) => !!e.Email?.trim())
+          .map((e) => e.EmployeeId)
         : [],
     );
   }
@@ -637,11 +641,11 @@ export class MainpageComponent {
         const availableThematologies = this.isAdmin
           ? res
           : res.filter(
-              (x) =>
-                !this.isExpiredThematologia({
-                  toDate: x.ToDate,
-                }),
-            );
+            (x) =>
+              !this.isExpiredThematologia({
+                toDate: x.ToDate,
+              }),
+          );
         this.thematologies = availableThematologies;
         this.topics = availableThematologies.map((x) => ({
           id: x.Id,
@@ -698,6 +702,85 @@ export class MainpageComponent {
       error: (err) => {
         console.error('Save thematologia error:', err);
         this.notificationService.error('Σφάλμα αποθήκευσης θεματολογίας');
+      },
+    });
+  }
+
+  startEditThematologia(item: Thematologia): void {
+    if (!this.isAdmin || this.sectionSaving) return;
+    this.editingThematologiaId = item.Id;
+    this.editingThematologiaTitle = item.Title;
+    this.editingFromDate = item.FromDate ? item.FromDate.substring(0, 10) : '';
+    this.editingToDate = item.ToDate ? item.ToDate.substring(0, 10) : '';
+  }
+
+  cancelThematologiaEdit(): void {
+    this.editingThematologiaId = null;
+    this.editingThematologiaTitle = '';
+    this.editingFromDate = '';
+    this.editingToDate = '';
+  }
+
+  updateThematologia(item: Thematologia): void {
+    if (!this.isAdmin || this.sectionSaving || this.editingThematologiaId !== item.Id) return;
+    if (!this.editingThematologiaTitle.trim() || !this.editingFromDate || !this.editingToDate) {
+      this.notificationService.warning('Συμπλήρωσε τίτλο και ημερομηνίες.');
+      return;
+    }
+    if (this.editingFromDate > this.editingToDate) {
+      this.notificationService.warning('Η ημερομηνία λήξης δεν μπορεί να προηγείται της έναρξης.');
+      return;
+    }
+    this.sectionSaving = true;
+    const body = {
+      Id: item.Id,
+      Title: this.editingThematologiaTitle.trim(),
+      FromDate: this.editingFromDate + 'T00:00:00',
+      ToDate: this.editingToDate + 'T00:00:00',
+    };
+    this.http.post<any>('api/Service/UpdateThematologia', body).subscribe({
+      next: (res) => {
+        this.sectionSaving = false;
+        if (res.IsSuccess) {
+          this.cancelThematologiaEdit();
+          this.loadThematologies();
+          this.loadSections();
+          this.notificationService.success('Η θεματολογία ενημερώθηκε επιτυχώς.');
+        } else {
+          this.notificationService.error(res.Message || 'Αποτυχία ενημέρωσης.');
+        }
+      },
+      error: () => {
+        this.sectionSaving = false;
+        this.notificationService.error('Σφάλμα ενημέρωσης θεματολογίας.');
+      },
+    });
+  }
+
+  deleteThematologia(item: Thematologia): void {
+    if (!this.isAdmin || this.sectionSaving) return;
+    if (!window.confirm(`Να διαγραφεί η θεματολογία "${item.Title}";`)) return;
+    this.sectionSaving = true;
+    this.http.post<any>(`api/Service/DeleteThematologia/${item.Id}`, {}).subscribe({
+      next: (res) => {
+        this.sectionSaving = false;
+        if (res.IsSuccess) {
+          if (this.editingThematologiaId === item.Id) this.cancelThematologiaEdit();
+          if (this.selectedQuizThematologiaId === item.Id) this.selectedQuizThematologiaId = 0;
+          if (this.selectedRankingThematologiaId === item.Id) {
+            this.selectedRankingThematologiaId = 0;
+            this.rankings = [];
+          }
+          this.loadThematologies();
+          this.loadSections();
+          this.notificationService.success('Η θεματολογία διαγράφηκε επιτυχώς.');
+        } else {
+          this.notificationService.error(res.Message || 'Η διαγραφή απέτυχε.');
+        }
+      },
+      error: () => {
+        this.sectionSaving = false;
+        this.notificationService.error('Σφάλμα διαγραφής θεματολογίας.');
       },
     });
   }
@@ -977,8 +1060,8 @@ export class MainpageComponent {
     this.calendarEventEndTime = '';
     this.calendarEventDate = this.toCalendarDateString(
       date ??
-        this.selectedCalendarDate ??
-        new Date(this.calendarYear, this.calendarMonth, 1),
+      this.selectedCalendarDate ??
+      new Date(this.calendarYear, this.calendarMonth, 1),
     );
     this.showCalendarEventModal = true;
   }
